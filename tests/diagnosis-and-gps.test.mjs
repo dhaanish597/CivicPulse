@@ -273,3 +273,65 @@ test('NVIDIA defaults avoid retired Meta Llama 3.x models and route text-only cl
     globalThis.fetch = prevFetch;
   }
 });
+
+test('runClassification transparently falls back to text-only AI when vision returns 503 on photo+text report', async () => {
+  getDb();
+
+  const prevKey = process.env.NVIDIA_API_KEY;
+  const prevFetch = globalThis.fetch;
+  const prevWarn = console.warn;
+  const warnings = [];
+  const calledModels = [];
+
+  process.env.NVIDIA_API_KEY = 'nvapi-SYNTHETIC_VISION_503_TEST_KEY';
+  console.warn = (...args) => warnings.push(args.join(' '));
+  globalThis.fetch = async (_url, init) => {
+    const body = JSON.parse(init.body);
+    calledModels.push(body.model);
+    if (body.model === NVIDIA_VISION_MODEL) {
+      return new Response(
+        JSON.stringify({ error: { message: 'content safety screening is temporarily unavailable' } }),
+        { status: 503, headers: { 'Content-Type': 'application/json' } },
+      );
+    }
+    return new Response(
+      JSON.stringify({
+        choices: [{
+          message: {
+            content: JSON.stringify({
+              category: 'Drainage Blockage',
+              severity: 4,
+              reasoning: 'Blocked storm drain causing stagnant water.',
+            }),
+          },
+        }],
+        usage: { prompt_tokens: 60, completion_tokens: 25, total_tokens: 85 },
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } },
+    );
+  };
+
+  try {
+    const result = await runClassification(
+      {
+        textNote: `Drainage blocked near park ${Date.now()}`,
+        image: { data: 'AAAA', mimeType: 'image/png' },
+      },
+      'CMP-TEST-VIS503',
+    );
+
+    assert.equal(result.fallback, false);
+    assert.equal(result.imageAnalyzed, false);
+    assert.equal(result.category, 'Drainage Blockage');
+    assert.equal(result.severity, 4);
+    assert.match(result.reasoning, /photo was not analyzed/i);
+    assert.match(result.reasoning, /503/);
+    assert.ok(calledModels.includes(NVIDIA_VISION_MODEL));
+    assert.ok(calledModels.includes(NVIDIA_CHAT_MODEL));
+    assert.ok(warnings.some((line) => line.includes('status=503')));
+  } finally {
+    process.env.NVIDIA_API_KEY = prevKey;
+    globalThis.fetch = prevFetch;
+    console.warn = prevWarn;
+  }
+});

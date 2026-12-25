@@ -48,8 +48,42 @@ export async function runClassification(ingested, complaintId = null) {
     const safeError = redactError(error);
     const status = Number.isInteger(error?.status) ? error.status : null;
     console.warn(
-      `[classification] NVIDIA classification unavailable; falling back to local keyword classifier (complaintId=${complaintId ?? 'none'}, status=${status ?? 'unknown'}): ${safeError}`,
+      `[classification] NVIDIA classification unavailable (complaintId=${complaintId ?? 'none'}, status=${status ?? 'unknown'}, hasImage=${Boolean(ingested.image)}): ${safeError}`,
     );
+
+    // If a photo+text report failed on the vision model (e.g. upstream 503 on
+    // image safety screening), classify honestly from the citizen's text via
+    // NVIDIA_CHAT_MODEL instead of dropping straight to keyword matching.
+    // Explicitly disclose that the photo was not analyzed.
+    if (ingested.image && ingested.textNote) {
+      try {
+        const textOnlyKey = hashKey([
+          'classify-text-fallback',
+          CLASSIFY_PROMPT_VERSION,
+          NVIDIA_CHAT_MODEL,
+          ingested.textNote,
+        ]);
+        const textResult = await withCache(textOnlyKey, () => classifyImage({
+          textNote: ingested.textNote,
+          image: null,
+          complaintId,
+        }));
+        const reasonDetail = status ? `NVIDIA vision HTTP ${status}` : 'NVIDIA vision unavailable';
+        return {
+          ...textResult,
+          reasoning: `${textResult.reasoning} (Classified from text description only; photo was not analyzed due to ${reasonDetail}.)`,
+          imageAnalyzed: false,
+          fallback: false,
+        };
+      } catch (textError) {
+        const safeTextError = redactError(textError);
+        const textStatus = Number.isInteger(textError?.status) ? textError.status : null;
+        console.warn(
+          `[classification] Text-only AI fallback also unavailable (complaintId=${complaintId ?? 'none'}, status=${textStatus ?? 'unknown'}): ${safeTextError}`,
+        );
+      }
+    }
+
     const fallback = localClassify(ingested.textNote);
     return {
       ...fallback,
