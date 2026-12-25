@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { Upload, MapPin, CheckCircle, AlertCircle, FileText } from 'lucide-react';
 import { AgentTrace, Complaint, UserLocation } from '../types';
+import { hyderabadLocalities, resolveLocalityByCoordinates } from '../data/hyderabadLocalities';
 import { createComplaint } from '../services';
 import { AgentActivityPanel } from './AgentActivityPanel';
 import { NearMePanel } from './NearMePanel';
@@ -23,6 +24,51 @@ export const ReportIssue: React.FC<ReportIssueProps> = ({ onSubmit, userLocation
   const [dragActive, setDragActive] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const errorTimeoutRef = useRef<number | null>(null);
+
+  const resolvedLocation = React.useMemo(() => {
+    if (!userLocation) {
+      return { status: 'unset' as const };
+    }
+
+    if (userLocation.source === 'manual' && userLocation.ward !== undefined && userLocation.locality) {
+      const matched = hyderabadLocalities.find((item) => item.ward === userLocation.ward);
+      if (matched) {
+        return { status: 'manual' as const, locality: matched, lat: matched.lat, lng: matched.lng };
+      }
+    }
+
+    const gpsMatch = resolveLocalityByCoordinates(userLocation.lat, userLocation.lng);
+    if (!gpsMatch) {
+      return { status: 'outside_hyderabad' as const, lat: userLocation.lat, lng: userLocation.lng };
+    }
+
+    return {
+      status: 'resolved_gps' as const,
+      locality: gpsMatch.locality,
+      distanceKm: gpsMatch.distanceKm,
+      lat: userLocation.lat,
+      lng: userLocation.lng,
+    };
+  }, [userLocation]);
+
+  const canSubmitLocation =
+    resolvedLocation.status === 'manual' || resolvedLocation.status === 'resolved_gps';
+
+  const handleManualLocality = (wardValue: string) => {
+    const ward = Number(wardValue);
+    const locality = hyderabadLocalities.find((item) => item.ward === ward);
+    if (!locality) return;
+
+    onLocationChange({
+      lat: locality.lat,
+      lng: locality.lng,
+      ward: locality.ward,
+      locality: locality.locality,
+      label: `${locality.locality}, Ward ${locality.ward}`,
+      source: 'manual',
+    });
+    setErrorMessage('');
+  };
 
   const handleDrag = (e: React.DragEvent) => {
     e.preventDefault();
@@ -68,6 +114,18 @@ export const ReportIssue: React.FC<ReportIssueProps> = ({ onSubmit, userLocation
   const handleSubmit = async () => {
     if (isSubmitting || (!photoFile && !textNote.trim())) return;
 
+    if (resolvedLocation.status === 'unset') {
+      showErrorToast('Please detect your location or select a Hyderabad locality before submitting.');
+      return;
+    }
+
+    if (resolvedLocation.status === 'outside_hyderabad') {
+      showErrorToast(
+        'Your GPS coordinates are outside Hyderabad / GHMC. Select a Hyderabad locality manually to submit.',
+      );
+      return;
+    }
+
     setIsSubmitting(true);
     setAgentTrace([]);
     setRecommendation('');
@@ -75,10 +133,10 @@ export const ReportIssue: React.FC<ReportIssueProps> = ({ onSubmit, userLocation
       const result = await createComplaint({
         textNote,
         photoFile,
-        ward: userLocation?.ward ?? 8,
-        locality: userLocation?.locality ?? 'Ameerpet',
-        lat: userLocation?.lat,
-        lng: userLocation?.lng,
+        ward: resolvedLocation.locality.ward,
+        locality: resolvedLocation.locality.locality,
+        lat: resolvedLocation.lat,
+        lng: resolvedLocation.lng,
         source: 'Citizen App',
       });
 
@@ -103,8 +161,11 @@ export const ReportIssue: React.FC<ReportIssueProps> = ({ onSubmit, userLocation
         setPhotoPreview(null);
         setTextNote('');
       }, 3000);
-    } catch {
-      showErrorToast('Unable to submit this report to the shared backend.');
+    } catch (error) {
+      const message = error instanceof Error && error.message && error.message !== 'Failed to fetch'
+        ? error.message
+        : 'Unable to submit this report to the shared backend.';
+      showErrorToast(message);
     } finally {
       setIsSubmitting(false);
     }
@@ -195,22 +256,74 @@ export const ReportIssue: React.FC<ReportIssueProps> = ({ onSubmit, userLocation
             />
           </div>
 
-          <div className="bg-gray-50 rounded-lg px-4 py-3 flex items-center gap-3">
-            <MapPin size={20} className="text-brand-teal" />
-            <div>
-              <p className="text-sm font-medium text-gray-700">Location Detected</p>
-              <p className="text-xs text-gray-500">
-                {userLocation?.label ?? 'Ameerpet, Ward 8'}
-              </p>
+          <div
+            className={`rounded-lg px-4 py-3 space-y-3 border ${
+              resolvedLocation.status === 'outside_hyderabad'
+                ? 'bg-amber-50 border-amber-200'
+                : 'bg-gray-50 border-transparent'
+            }`}
+          >
+            <div className="flex items-start gap-3">
+              <MapPin
+                size={20}
+                className={resolvedLocation.status === 'outside_hyderabad' ? 'text-amber-600 mt-0.5' : 'text-brand-teal mt-0.5'}
+              />
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-medium text-gray-700">
+                  {resolvedLocation.status === 'outside_hyderabad'
+                    ? 'Location Outside Hyderabad Service Area'
+                    : resolvedLocation.status === 'unset'
+                      ? 'Location Required'
+                      : 'Location Selected'}
+                </p>
+                {resolvedLocation.status === 'unset' && (
+                  <p className="text-xs text-gray-500">
+                    Use GPS detection below or pick a Hyderabad locality manually.
+                  </p>
+                )}
+                {resolvedLocation.status === 'manual' && (
+                  <p className="text-xs text-gray-500">
+                    {resolvedLocation.locality.locality}, Ward {resolvedLocation.locality.ward} (manual selection)
+                  </p>
+                )}
+                {resolvedLocation.status === 'resolved_gps' && (
+                  <p className="text-xs text-gray-500">
+                    {resolvedLocation.locality.locality}, Ward {resolvedLocation.locality.ward} · GPS ({resolvedLocation.lat.toFixed(4)}, {resolvedLocation.lng.toFixed(4)}, {resolvedLocation.distanceKm.toFixed(1)} km from locality centroid)
+                  </p>
+                )}
+                {resolvedLocation.status === 'outside_hyderabad' && (
+                  <p className="text-xs text-amber-800">
+                    GPS coordinates ({resolvedLocation.lat.toFixed(4)}, {resolvedLocation.lng.toFixed(4)}) are outside the Hyderabad / GHMC service area and are not assigned to any ward. Pick a Hyderabad locality below to submit.
+                  </p>
+                )}
+              </div>
             </div>
+
+            <select
+              aria-label="Select Hyderabad locality"
+              value={canSubmitLocation ? resolvedLocation.locality.ward : ''}
+              onChange={(event) => handleManualLocality(event.target.value)}
+              className="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0E5C56]"
+            >
+              <option value="" disabled>
+                {resolvedLocation.status === 'outside_hyderabad'
+                  ? 'Select a Hyderabad locality manually to continue'
+                  : 'Select or override Hyderabad locality'}
+              </option>
+              {hyderabadLocalities.map((locality) => (
+                <option key={locality.ward} value={locality.ward}>
+                  Ward {locality.ward} - {locality.locality}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div className="flex gap-3">
             <button
               onClick={handleSubmit}
-              disabled={isSubmitting || (!photoFile && !textNote.trim())}
+              disabled={isSubmitting || (!photoFile && !textNote.trim()) || !canSubmitLocation}
               className={`flex-1 py-3 px-6 rounded-lg font-medium transition-all ${
-                isSubmitting || (!photoFile && !textNote.trim())
+                isSubmitting || (!photoFile && !textNote.trim()) || !canSubmitLocation
                   ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
                   : 'bg-brand-teal text-white hover:bg-[#0a4a45] shadow-sm'
               }`}
@@ -249,7 +362,7 @@ export const ReportIssue: React.FC<ReportIssueProps> = ({ onSubmit, userLocation
         <div className="fixed bottom-8 left-8 bg-brand-terracotta text-white px-6 py-4 rounded-xl shadow-lg flex items-center gap-3 animate-slide-up max-w-md">
           <AlertCircle size={24} />
           <div>
-            <p className="font-medium">AI Service Fallback</p>
+            <p className="font-medium">Submission Error</p>
             <p className="text-sm text-red-50">{errorMessage}</p>
           </div>
         </div>

@@ -26,13 +26,70 @@ export const sources = ['Citizen App', 'Telegram', 'Call Center'];
 const fallbackLocalitiesPath = path.join(__dirname, '../../src/data/fallbackLocalities.json');
 export const localities = JSON.parse(fs.readFileSync(fallbackLocalitiesPath, 'utf-8'));
 
+// Maximum distance (km) from the nearest Hyderabad locality/GHMC ward centroid
+// for GPS coordinates to be treated as inside the Hyderabad / GHMC service area.
+// All 20 fallback localities are within 16.7 km of central Hyderabad, all 149
+// GHMC wards are within 26.1 km (max gap to nearest fallback locality: 10.5 km
+// at Patancheruvu), and nearby out-of-city areas (e.g. Warangal at ~126 km)
+// are far beyond this threshold.
+export const HYDERABAD_MAX_DISTANCE_KM = 25;
+
 export function getLocalityByWard(ward) {
   return localities.find((item) => item.ward === Number(ward)) ?? localities[7];
+}
+
+export function findLocalityByWard(ward) {
+  const numericWard = Number(ward);
+  if (!Number.isInteger(numericWard)) return null;
+  return localities.find((item) => item.ward === numericWard) ?? null;
 }
 
 export function getLocalityByName(name) {
   const normalized = String(name ?? '').trim().toLowerCase();
   return localities.find((item) => item.locality.toLowerCase() === normalized) ?? null;
+}
+
+function isValidCoordinatePair(lat, lng) {
+  return Number.isFinite(lat)
+    && Number.isFinite(lng)
+    && lat >= -90
+    && lat <= 90
+    && lng >= -180
+    && lng <= 180;
+}
+
+export function findNearestLocality(lat, lng, maxDistanceKm = HYDERABAD_MAX_DISTANCE_KM) {
+  const originLat = Number(lat);
+  const originLng = Number(lng);
+  if (!isValidCoordinatePair(originLat, originLng)) return null;
+
+  let nearest = null;
+  let nearestDistanceKm = Infinity;
+
+  for (const item of localities) {
+    const distanceKm = haversineKm(
+      { lat: originLat, lng: originLng },
+      { lat: item.lat, lng: item.lng },
+    );
+    if (distanceKm < nearestDistanceKm) {
+      nearestDistanceKm = distanceKm;
+      nearest = item;
+    }
+  }
+
+  if (!nearest) return null;
+
+  return {
+    locality: nearest,
+    distanceKm: nearestDistanceKm,
+    withinServiceArea: nearestDistanceKm <= maxDistanceKm,
+  };
+}
+
+export function getLocalityByCoordinates(lat, lng, maxDistanceKm = HYDERABAD_MAX_DISTANCE_KM) {
+  const match = findNearestLocality(lat, lng, maxDistanceKm);
+  if (!match || !match.withinServiceArea) return null;
+  return match.locality;
 }
 
 // --- Real GHMC zone / circle / ward reference (Round 2, Orientation Finding #1/#2) ---
@@ -134,7 +191,7 @@ export function populateWardReferenceTable(database) {
  * old 20-locality system's `ward` numbering (1-20) has no relationship to real GHMC
  * ward numbers (1-150ish) and must not be presented as if it did.
  */
-export function resolveWardForLocation(lat, lng) {
+export function resolveWardForLocation(lat, lng, maxDistanceKm = HYDERABAD_MAX_DISTANCE_KM) {
   const { wards, source } = loadWardReference();
 
   if (source !== 'ghmc_wards.json') {
@@ -143,7 +200,7 @@ export function resolveWardForLocation(lat, lng) {
 
   const originLat = Number(lat);
   const originLng = Number(lng);
-  if (!Number.isFinite(originLat) || !Number.isFinite(originLng)) {
+  if (!isValidCoordinatePair(originLat, originLng)) {
     return { circle: null, zone: null, ward_name: null };
   }
 
@@ -162,7 +219,7 @@ export function resolveWardForLocation(lat, lng) {
     }
   }
 
-  if (!nearestWard) {
+  if (!nearestWard || nearestDistanceKm > maxDistanceKm) {
     return { circle: null, zone: null, ward_name: null };
   }
 

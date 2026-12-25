@@ -1,7 +1,7 @@
 import { getRoute } from '../routing.mjs';
 import { listComplaints } from '../db.mjs';
 import { detectHotspots } from '../analytics.mjs';
-import { generateNvidiaContent, NVIDIA_CHAT_MODEL } from '../nvidia.mjs';
+import { generateNvidiaContent, NO_THINKING_KWARGS, NVIDIA_CHAT_MODEL } from '../nvidia.mjs';
 import { hashKey, withCache } from '../cache.mjs';
 import { recordRunMetric } from '../metrics.mjs';
 
@@ -89,7 +89,7 @@ Alternatives available: ${altIndex !== undefined ? 'Yes (cleaner alternative fou
       // Keyed on the exact context string (flagged-issue count, risk score,
       // flagged categories, alternative-availability) — an identical
       // route/hazard read hits cache with zero NVIDIA calls.
-      const cacheKey = hashKey(['route-advisory', ROUTE_ADVISORY_PROMPT_VERSION, context]);
+      const cacheKey = hashKey(['route-advisory', ROUTE_ADVISORY_PROMPT_VERSION, NVIDIA_CHAT_MODEL, context]);
 
       advisory = await withCache(cacheKey, async () => {
         const startedAt = Date.now();
@@ -103,8 +103,9 @@ ${context}
 
 Write a 1-2 sentence plain-language advisory summarizing the hazards. If an alternative is available, advise taking it.`
           }],
-          max_tokens: 100,
+          max_tokens: 160,
           temperature: 0.2,
+          ...NO_THINKING_KWARGS,
         });
         // Round 2 Task 5: complaintId is null — a route advisory isn't tied
         // to one complaint, it's evaluated against every currently-flagged

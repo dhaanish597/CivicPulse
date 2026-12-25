@@ -55,6 +55,11 @@ export const CHAT_MODEL_PRICE_PER_1M_USD = { input: 0.40, output: 0.40 };
 export const VISION_MODEL_PRICE_PER_1M_USD = { input: 0.20, output: 0.20 };
 export const USD_TO_INR = 96.4;
 
+// Historical entries retained for previously recorded run_metrics rows.
+// Both Meta Llama 3.x models reached EOL on NVIDIA NIM in Aug/Nov 2026;
+// replacement Nemotron models (nvidia/nemotron-3.5-lightning-30b-a3b and
+// nvidia/nemotron-3.5-super-vl-120b-a12b) return null from estimateCostUsd()
+// until verified per-token pricing is sourced (never invented).
 const PRICE_BY_MODEL = {
   'meta/llama-3.1-70b-instruct': CHAT_MODEL_PRICE_PER_1M_USD,
   'meta/llama-3.2-11b-vision-instruct': VISION_MODEL_PRICE_PER_1M_USD,

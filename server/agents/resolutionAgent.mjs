@@ -1,4 +1,4 @@
-import { generateNvidiaContent, NVIDIA_CHAT_MODEL } from '../nvidia.mjs';
+import { generateNvidiaContent, NO_THINKING_KWARGS, NVIDIA_CHAT_MODEL } from '../nvidia.mjs';
 import { detectHotspots } from '../analytics.mjs';
 import { listComplaints, updateComplaintStatus, insertStatusEvent } from '../db.mjs';
 import { generateId } from '../utils.mjs';
@@ -57,15 +57,16 @@ For example: "3 similar Garbage Overflow reports within 200m in the last 5 days 
     // the cache TTL) hits cache with zero NVIDIA calls; any real change in
     // context (new nearby complaints, hotspot status shifting) naturally
     // busts the cache since the key itself changes.
-    const cacheKey = hashKey(['lead', LEAD_PROMPT_VERSION, contextStr]);
+    const cacheKey = hashKey(['lead', LEAD_PROMPT_VERSION, NVIDIA_CHAT_MODEL, contextStr]);
 
     const leadText = await withCache(cacheKey, async () => {
       const startedAt = Date.now();
       const data = await generateNvidiaContent({
         model: NVIDIA_CHAT_MODEL,
         messages: [{ role: 'user', content: prompt }],
-        max_tokens: 100,
+        max_tokens: 160,
         temperature: 0.2,
+        ...NO_THINKING_KWARGS,
       });
       // Round 2 Task 5: inside the withCache callback, so this only runs (and
       // only logs) on a real cache-miss NVIDIA call — never on a cache hit.

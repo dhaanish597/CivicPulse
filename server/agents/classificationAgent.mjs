@@ -1,6 +1,7 @@
 import { categories } from '../data/localities.mjs';
-import { classifyImage } from '../nvidia.mjs';
+import { classifyImage, NVIDIA_CHAT_MODEL, NVIDIA_VISION_MODEL } from '../nvidia.mjs';
 import { hashKey, withCache } from '../cache.mjs';
+import { redactError } from '../utils.mjs';
 
 // Round 2 Task 4, Step 2: bump when buildClassificationPrompt() (nvidia.mjs)
 // changes shape, so old cached results under a stale prompt version are
@@ -26,9 +27,11 @@ export async function runClassification(ingested, complaintId = null) {
     // image bytes/mimeType — so a re-submission of the same photo/note (a
     // judge re-viewing a demo complaint, a retried request) never re-calls
     // NVIDIA at all (server/cache.mjs, ROUND2.md §4.2).
+    const model = ingested.image ? NVIDIA_VISION_MODEL : NVIDIA_CHAT_MODEL;
     const cacheKey = hashKey([
       'classify',
       CLASSIFY_PROMPT_VERSION,
+      model,
       ingested.textNote,
       ingested.image?.mimeType,
       ingested.image?.data,
@@ -42,12 +45,17 @@ export async function runClassification(ingested, complaintId = null) {
 
     return { ...result, fallback: false };
   } catch (error) {
+    const safeError = redactError(error);
+    const status = Number.isInteger(error?.status) ? error.status : null;
+    console.warn(
+      `[classification] NVIDIA classification unavailable; falling back to local keyword classifier (complaintId=${complaintId ?? 'none'}, status=${status ?? 'unknown'}): ${safeError}`,
+    );
     const fallback = localClassify(ingested.textNote);
     return {
       ...fallback,
       reasoning: `NVIDIA API unavailable; local fallback matched "${fallback.category}" from complaint text.`,
       fallback: true,
-      error: error instanceof Error ? error.message : String(error),
+      error: safeError,
     };
   }
 }

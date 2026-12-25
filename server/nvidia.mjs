@@ -1,9 +1,13 @@
 import { categories } from './data/localities.mjs';
 import { recordRunMetric } from './metrics.mjs';
 
-export const NVIDIA_VISION_MODEL = 'meta/llama-3.2-11b-vision-instruct';
-export const NVIDIA_CHAT_MODEL = 'meta/llama-3.1-70b-instruct';
+export const NVIDIA_VISION_MODEL = process.env.NVIDIA_VISION_MODEL || 'nvidia/nemotron-3.5-super-vl-120b-a12b';
+export const NVIDIA_CHAT_MODEL = process.env.NVIDIA_CHAT_MODEL || 'nvidia/nemotron-3.5-lightning-30b-a3b';
 const NVIDIA_ENDPOINT = 'https://integrate.api.nvidia.com/v1/chat/completions';
+
+// Disable Nemotron chain-of-thought reasoning on structured/short-output calls
+// so reasoning tokens never exhaust small max_tokens budgets or add ~10x latency.
+export const NO_THINKING_KWARGS = { chat_template_kwargs: { enable_thinking: false } };
 
 // Round 2 Task 5: `complaintId` is a new, optional field — every existing
 // caller (the /api/classify raw-preview route, the eval scripts) omits it
@@ -23,12 +27,14 @@ export async function classifyImage({ textNote = '', image = null, complaintId =
   }
 
   const messages = [{ role: 'user', content }];
+  const model = image ? NVIDIA_VISION_MODEL : NVIDIA_CHAT_MODEL;
 
   let text = await callNvidia({
-    model: NVIDIA_VISION_MODEL,
+    model,
     messages,
     max_tokens: 1024,
     temperature: 0.2,
+    ...NO_THINKING_KWARGS,
   }, { agentStep: 'classification', complaintId });
 
   try {
@@ -43,10 +49,11 @@ export async function classifyImage({ textNote = '', image = null, complaintId =
     messages.push({ role: 'user', content: 'Your previous response was invalid. Return ONLY a valid JSON object matching the schema. Do not include prose or code fences.' });
 
     text = await callNvidia({
-      model: NVIDIA_VISION_MODEL,
+      model,
       messages,
       max_tokens: 1024,
       temperature: 0.1,
+      ...NO_THINKING_KWARGS,
     }, { agentStep: 'classification', complaintId });
     return validateClassification(JSON.parse(stripCodeFence(text)));
   }

@@ -1,4 +1,10 @@
-import { getLocalityByName, getLocalityByWard, resolveWardForLocation, sources } from '../data/localities.mjs';
+import {
+  findLocalityByWard,
+  getLocalityByCoordinates,
+  getLocalityByName,
+  resolveWardForLocation,
+  sources,
+} from '../data/localities.mjs';
 import { normalizeImageInput } from '../utils.mjs';
 
 export function runIngestion(input) {
@@ -15,8 +21,9 @@ export function runIngestion(input) {
     throw error;
   }
 
-  const locality = resolveLocality(input);
-  const coords = resolveCoordinates(input, locality);
+  const providedCoords = parseCoordinates(input);
+  const locality = resolveLocality(input, providedCoords);
+  const coords = resolveCoordinates(providedCoords, locality);
   const source = sources.includes(input.source) ? input.source : 'Citizen App';
   // Real GHMC circle/zone assignment is a separate, geographic lookup from the legacy
   // ward/locality resolution above — see resolveWardForLocation() for why this can't be
@@ -41,25 +48,66 @@ export function runIngestion(input) {
   };
 }
 
-function resolveLocality(input) {
+function parseCoordinates(input) {
+  const rawLat = input.lat;
+  const rawLng = input.lng;
+
+  if (
+    rawLat === undefined || rawLat === null || rawLat === ''
+    || rawLng === undefined || rawLng === null || rawLng === ''
+  ) {
+    return null;
+  }
+
+  const lat = Number(rawLat);
+  const lng = Number(rawLng);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+    const error = new Error('Provided GPS coordinates are invalid.');
+    error.status = 400;
+    throw error;
+  }
+
+  return { lat, lng };
+}
+
+function resolveLocality(input, providedCoords) {
+  // Always resolve real GPS coordinates before falling back to caller-supplied
+  // locality/ward fields so a stale default (e.g. Ward 8 / Ameerpet) can never
+  // override the citizen's actual coordinates.
+  if (providedCoords) {
+    const byCoords = getLocalityByCoordinates(providedCoords.lat, providedCoords.lng);
+    if (byCoords) return byCoords;
+
+    const error = new Error(
+      `Coordinates (${providedCoords.lat.toFixed(4)}, ${providedCoords.lng.toFixed(4)}) are outside the Hyderabad / GHMC service area. Please select a Hyderabad locality manually.`,
+    );
+    error.status = 400;
+    error.code = 'OUTSIDE_HYDERABAD';
+    throw error;
+  }
+
   if (input.locality) {
     const byName = getLocalityByName(input.locality);
     if (byName) return byName;
   }
 
-  if (input.ward) return getLocalityByWard(input.ward);
+  if (input.ward !== undefined && input.ward !== null && input.ward !== '') {
+    const byWard = findLocalityByWard(input.ward);
+    if (byWard) return byWard;
+
+    const error = new Error(`Unknown Hyderabad ward: ${input.ward}.`);
+    error.status = 400;
+    throw error;
+  }
 
   const error = new Error('A complaint requires coordinates, locality, or ward.');
   error.status = 400;
   throw error;
 }
 
-function resolveCoordinates(input, locality) {
-  const lat = Number(input.lat);
-  const lng = Number(input.lng);
-
-  if (Number.isFinite(lat) && Number.isFinite(lng)) {
-    return { lat, lng };
+function resolveCoordinates(providedCoords, locality) {
+  if (providedCoords) {
+    return providedCoords;
   }
 
   return {

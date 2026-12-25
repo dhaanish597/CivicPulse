@@ -157,8 +157,12 @@ app.post('/api/complaints', async (req, res) => {
     const result = await runPipeline(req.body ?? {});
     res.status(201).json(result);
   } catch (error) {
+    const status = getStatus(error);
     console.error('/api/complaints failed:', redactError(error));
-    res.status(getStatus(error)).json({ error: 'Unable to create complaint.' });
+    const message = status >= 400 && status < 500
+      ? redactError(error)
+      : 'Unable to create complaint.';
+    res.status(status).json({ error: message });
   }
 });
 

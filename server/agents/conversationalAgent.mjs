@@ -1,4 +1,4 @@
-import { extractText, generateNvidiaContent, NVIDIA_CHAT_MODEL } from '../nvidia.mjs';
+import { extractText, generateNvidiaContent, NO_THINKING_KWARGS, NVIDIA_CHAT_MODEL } from '../nvidia.mjs';
 import { executeTool, toolDeclarations } from './tools.mjs';
 
 const MAX_TOOL_ROUNDS = 4;
@@ -25,6 +25,7 @@ export async function answerWithTools({ question, lat, lng }) {
       tool_choice: 'auto',
       temperature: 0.2,
       max_tokens: 700,
+      ...NO_THINKING_KWARGS,
     });
 
     const candidateMessage = data.choices?.[0]?.message;
@@ -84,6 +85,7 @@ export async function answerWithTools({ question, lat, lng }) {
     messages,
     temperature: 0.2,
     max_tokens: 500,
+    ...NO_THINKING_KWARGS,
   });
 
   return {

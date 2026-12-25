@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { callNvidia, NVIDIA_CHAT_MODEL, NVIDIA_VISION_MODEL, stripCodeFence } from '../nvidia.mjs';
+import { callNvidia, NO_THINKING_KWARGS, NVIDIA_CHAT_MODEL, NVIDIA_VISION_MODEL, stripCodeFence } from '../nvidia.mjs';
 import {
   escalateSeverity,
   insertAgentTrace,
@@ -77,7 +77,7 @@ export async function adjudicateVerification(complaint, intakeImagePath, citizen
     // request, a duplicate click) is a full cache hit — zero NVIDIA calls for
     // all 3 calls inside callVerificationModel (server/cache.mjs, ROUND2.md
     // §4.2's explicit "verification verdicts" entry).
-    const cacheKey = hashKey(['verify-adjudicate', ADJUDICATE_PROMPT_VERSION, complaint.id, intakeImagePath, citizenProofImagePath]);
+    const cacheKey = hashKey(['verify-adjudicate', ADJUDICATE_PROMPT_VERSION, NVIDIA_VISION_MODEL, NVIDIA_CHAT_MODEL, complaint.id, intakeImagePath, citizenProofImagePath]);
     result = await withCache(cacheKey, () => callVerificationModel(complaint, intakeImagePath, citizenProofImagePath));
   } catch (error) {
     console.warn('Verification model call failed (after retry) — returning inconclusive.', error.message);
@@ -179,6 +179,7 @@ async function callVerificationModel(complaint, intakeImagePath, citizenProofIma
     messages,
     max_tokens: 512,
     temperature: 0.2,
+    ...NO_THINKING_KWARGS,
   }, { agentStep: 'verification_adjudicate', complaintId: complaint.id });
 
   try {
@@ -194,6 +195,7 @@ async function callVerificationModel(complaint, intakeImagePath, citizenProofIma
       messages,
       max_tokens: 512,
       temperature: 0.1,
+      ...NO_THINKING_KWARGS,
     }, { agentStep: 'verification_adjudicate', complaintId: complaint.id });
     return validateVerification(JSON.parse(stripCodeFence(text)));
   }
@@ -206,7 +208,7 @@ async function callVerificationModel(complaint, intakeImagePath, citizenProofIma
 // result — so this is a real second win beyond the outer
 // verify-adjudicate cache when only one of the two photos actually changed).
 async function describeImage(imagePath, label, complaintId) {
-  const cacheKey = hashKey(['verify-describe', DESCRIBE_PROMPT_VERSION, label, imagePath]);
+  const cacheKey = hashKey(['verify-describe', DESCRIBE_PROMPT_VERSION, NVIDIA_VISION_MODEL, label, imagePath]);
 
   return withCache(cacheKey, async () => {
     const image = loadImageAsDataPayload(imagePath);
@@ -221,8 +223,9 @@ async function describeImage(imagePath, label, complaintId) {
     const text = await callNvidia({
       model: NVIDIA_VISION_MODEL,
       messages: [{ role: 'user', content }],
-      max_tokens: 200,
+      max_tokens: 256,
       temperature: 0.2,
+      ...NO_THINKING_KWARGS,
     }, { agentStep: 'verification_describe', complaintId });
 
     return text.trim();
