@@ -4,7 +4,7 @@ import { VerificationStats } from './verificationService';
 
 export interface SnapshotData {
   generatedAt: string;
-  source: 'seeded-db' | 'fallback-empty';
+  source: 'db' | 'seeded-db' | 'fallback-empty';
   totalComplaintsInDb: number;
   complaints: Complaint[];
   hotspots: HotspotGroup[];
@@ -48,7 +48,7 @@ export async function loadSnapshot(): Promise<SnapshotData | null> {
 
     return {
       generatedAt: String(data.generatedAt ?? ''),
-      source: data.source === 'fallback-empty' ? 'fallback-empty' : 'seeded-db',
+      source: data.source === 'fallback-empty' ? 'fallback-empty' : 'db',
       totalComplaintsInDb: Number(data.totalComplaintsInDb ?? data.complaints.length),
       complaints: data.complaints.map(normalizeComplaint),
       hotspots: Array.isArray(data.hotspots) ? (data.hotspots as HotspotGroup[]) : [],

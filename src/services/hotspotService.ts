@@ -46,7 +46,7 @@ export function getTopHotspotWard(hotspots: HotspotGroup[]): { ward: number; tot
     wardCounts.set(h.ward, (wardCounts.get(h.ward) || 0) + h.count);
   });
 
-  let topWard = 1;
+  let topWard = 0;
   let topCount = 0;
 
   wardCounts.forEach((count, ward) => {

@@ -199,8 +199,12 @@ export const CityAdmin: React.FC<CityAdminProps> = ({ complaints, snapshotVerifi
             <ShieldOff className="text-gray-400" size={28} />
           </div>
           <div>
-            <p className="font-semibold text-brand-navy">Verification stats unavailable</p>
-            <p className="text-sm text-gray-500 mt-1">{statsError || 'No closures have been recorded yet.'}</p>
+            <p className="font-semibold text-brand-navy">
+              {statsError ? 'Verification stats unavailable' : 'No closed reports yet'}
+            </p>
+            <p className="text-sm text-gray-500 mt-1">
+              {statsError || 'Verification metrics appear once citizen-submitted reports are claimed and verified.'}
+            </p>
           </div>
         </div>
       ) : (
@@ -319,23 +323,35 @@ export const CityAdmin: React.FC<CityAdminProps> = ({ complaints, snapshotVerifi
               <h3 className="text-lg font-semibold text-brand-navy">Resource Allocation</h3>
             </div>
             <div className="bg-gradient-to-r from-[#FAFBFB] to-[#F0F5F5] rounded-lg p-4 border border-gray-100">
-              <div className="flex items-center gap-3 mb-3">
-                <TrendingUp size={24} className="text-brand-terracotta" />
-                <div>
-                  <p className="text-sm text-gray-600">Priority Ward</p>
-                  <p className="text-xl font-bold text-brand-teal">Ward {weekForecast?.ward || topWard.ward}</p>
-                </div>
-              </div>
-              <p className="text-sm text-gray-600 leading-relaxed">
-                <strong>Recommendation:</strong> Reroute{' '}
-                <span className="font-bold text-brand-terracotta">{recommendedCrews} cleanup crews</span>{' '}
-                to Ward {weekForecast?.ward || topWard.ward} this week. Expected{' '}
-                <span className="font-medium">{weekForecast?.forecast || 0}</span> new complaints.
-              </p>
-              {weekForecast2 && (
-                <p className="text-xs text-gray-500 mt-3">
-                  Secondary priority: Ward {weekForecast2.ward} ({weekForecast2.forecast} expected)
+              {complaints.length === 0 ? (
+                <p className="text-sm text-gray-500">
+                  No reports submitted yet. Priority recommendations will appear once real citizen reports arrive.
                 </p>
+              ) : (
+                <>
+                  <div className="flex items-center gap-3 mb-3">
+                    <TrendingUp size={24} className="text-brand-terracotta" />
+                    <div>
+                      <p className="text-sm text-gray-600">Priority Area</p>
+                      <p className="text-xl font-bold text-brand-teal">
+                        {(weekForecast?.ward ?? topWard.ward) > 0
+                          ? `Ward ${weekForecast?.ward ?? topWard.ward}`
+                          : 'General Areas'}
+                      </p>
+                    </div>
+                  </div>
+                  <p className="text-sm text-gray-600 leading-relaxed">
+                    <strong>Recommendation:</strong> Reroute{' '}
+                    <span className="font-bold text-brand-terracotta">{recommendedCrews} cleanup crew{recommendedCrews === 1 ? '' : 's'}</span>{' '}
+                    to {(weekForecast?.ward ?? topWard.ward) > 0 ? `Ward ${weekForecast?.ward ?? topWard.ward}` : 'active areas'} this week. Expected{' '}
+                    <span className="font-medium">{weekForecast?.forecast || 0}</span> new complaint{weekForecast?.forecast === 1 ? '' : 's'}.
+                  </p>
+                  {weekForecast2 && (
+                    <p className="text-xs text-gray-500 mt-3">
+                      Secondary priority: {weekForecast2.ward > 0 ? `Ward ${weekForecast2.ward}` : 'General Areas'} ({weekForecast2.forecast} expected)
+                    </p>
+                  )}
+                </>
               )}
             </div>
           </div>
@@ -346,7 +362,9 @@ export const CityAdmin: React.FC<CityAdminProps> = ({ complaints, snapshotVerifi
               <h3 className="text-lg font-semibold text-brand-navy">Critical Alerts</h3>
             </div>
             <div className="space-y-3">
-              {hotspots.slice(0, 3).map((h, idx) => (
+              {hotspots.length === 0 ? (
+                <p className="text-sm text-gray-500">No active hotspots yet.</p>
+              ) : hotspots.slice(0, 3).map((h, idx) => (
                 <div
                   key={`${h.ward}-${h.category}`}
                   className="flex items-center gap-3 text-sm"
@@ -359,7 +377,7 @@ export const CityAdmin: React.FC<CityAdminProps> = ({ complaints, snapshotVerifi
                     {idx + 1}
                   </span>
                   <div className="flex-1">
-                    <span className="font-medium text-brand-navy">Ward {h.ward}</span>
+                    <span className="font-medium text-brand-navy">{h.ward > 0 ? `Ward ${h.ward}` : 'General Area'}</span>
                     <span className="text-gray-500"> - {h.category}</span>
                   </div>
                   <span className="text-xs bg-gray-100 px-2 py-1 rounded">{h.count}</span>
@@ -384,6 +402,9 @@ export const CityAdmin: React.FC<CityAdminProps> = ({ complaints, snapshotVerifi
           <Calendar size={20} className="text-brand-teal" />
           <h3 className="font-semibold text-brand-navy">Weekly Forecast by Ward</h3>
         </div>
+        {sortedWards.length === 0 ? (
+          <p className="text-sm text-gray-500">No reports submitted yet — weekly forecasts appear once real reports arrive.</p>
+        ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
           {sortedWards.map(({ ward, forecast }) => {
             const wardTotal = complaints.filter((c) => c.ward === ward).length;
@@ -392,18 +413,19 @@ export const CityAdmin: React.FC<CityAdminProps> = ({ complaints, snapshotVerifi
               <div
                 key={ward}
                 className={`p-3 rounded-lg border ${
-                  ward === (weekForecast?.ward || topWard.ward)
+                  ward === (weekForecast?.ward ?? topWard.ward)
                     ? 'border-[#E85D4C] bg-red-50'
                     : 'border-gray-100 bg-gray-50'
                 }`}
               >
-                <div className="font-medium text-brand-navy">Ward {ward}</div>
+                <div className="font-medium text-brand-navy">{ward > 0 ? `Ward ${ward}` : 'General Area'}</div>
                 <div className="text-2xl font-bold text-brand-teal mt-1">{forecast}</div>
                 <div className="text-xs text-gray-500">{wardOpen} open / {wardTotal} total</div>
               </div>
             );
           })}
         </div>
+        )}
       </div>
     </div>
   );

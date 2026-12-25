@@ -28,8 +28,8 @@ export const HotspotBarChart: React.FC<HotspotBarChartProps> = ({ hotspots, topN
   const topHotspots = hotspots.slice(0, topN);
 
   const chartData = topHotspots.map((h) => ({
-    name: `W${h.ward} - ${h.category.length > 12 ? h.category.slice(0, 12) + '...' : h.category}`,
-    fullLabel: `Ward ${h.ward} - ${h.category}`,
+    name: `${h.ward > 0 ? `W${h.ward}` : 'Area'} - ${h.category.length > 12 ? h.category.slice(0, 12) + '...' : h.category}`,
+    fullLabel: `${h.ward > 0 ? `Ward ${h.ward}` : 'General Area'} - ${h.category}`,
     count: h.count,
     fill: categoryColors[h.category] || '#0E5C56',
   }));
@@ -37,6 +37,11 @@ export const HotspotBarChart: React.FC<HotspotBarChartProps> = ({ hotspots, topN
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
       <h3 className="text-lg font-semibold text-brand-navy mb-4">Top Hotspots (Last 30 Days)</h3>
+      {chartData.length === 0 ? (
+        <div className="h-80 flex items-center justify-center text-sm text-gray-500">
+          No reports submitted in the last 30 days.
+        </div>
+      ) : (
       <div className="h-80">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
@@ -71,6 +76,7 @@ export const HotspotBarChart: React.FC<HotspotBarChartProps> = ({ hotspots, topN
           </BarChart>
         </ResponsiveContainer>
       </div>
+      )}
     </div>
   );
 };

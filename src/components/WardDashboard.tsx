@@ -39,8 +39,8 @@ export const WardDashboard: React.FC<WardDashboardProps> = ({ complaints, userLo
     [complaints]
   );
   const topWardComplaints = useMemo(
-    () => complaints.filter((c) => c.ward === topWardInfo.ward),
-    [complaints, topWardInfo.ward]
+    () => (topWardInfo.total > 0 ? complaints.filter((c) => c.ward === topWardInfo.ward) : []),
+    [complaints, topWardInfo.ward, topWardInfo.total]
   );
 
   const topWardDailyCounts = useMemo(

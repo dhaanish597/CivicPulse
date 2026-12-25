@@ -104,7 +104,7 @@ export const RoleSelect: React.FC<RoleSelectProps> = ({ onSelect }) => {
             <Building2 size={28} className="text-white" />
           </div>
           <h1 className="text-3xl font-bold text-brand-navy">CivicPulse</h1>
-          <p className="text-gray-500 mt-2">Choose a demo role to continue. Data scoping is enforced by backend queries.</p>
+          <p className="text-gray-500 mt-2">Choose your role to continue. Data scoping is enforced by backend queries.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

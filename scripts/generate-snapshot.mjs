@@ -41,15 +41,10 @@ const outputPath = path.join(__dirname, '..', 'public', 'snapshot.json');
 const MAX_COMPLAINTS = 400;
 
 async function buildSnapshot() {
-  // Dynamic + inside this function (called only from within main()'s
-  // try/catch) so a native-module load failure in either module is caught
-  // right alongside every other failure mode — see header comment.
-  const [{ seedIfEmpty }, { getVerificationStats, listComplaints }] = await Promise.all([
-    import('../server/seed.mjs'),
-    import('../server/db.mjs'),
-  ]);
-
-  seedIfEmpty();
+  // Dynamic + inside this function so native addon load failures are caught
+  // cleanly and never break `npm run build`. Reads strictly real user-submitted
+  // complaints from SQLite — never seeds synthetic/dummy records.
+  const { getVerificationStats, listComplaints } = await import('../server/db.mjs');
 
   const allComplaints = listComplaints();
   const complaints = allComplaints.slice(0, MAX_COMPLAINTS);
@@ -58,7 +53,7 @@ async function buildSnapshot() {
 
   return {
     generatedAt: new Date().toISOString(),
-    source: 'seeded-db',
+    source: 'db',
     totalComplaintsInDb: allComplaints.length,
     complaints,
     hotspots,

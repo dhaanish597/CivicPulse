@@ -45,9 +45,14 @@ export const ForecastChart: React.FC<ForecastChartProps> = ({
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
       <h3 className="text-lg font-semibold text-brand-navy mb-2">
-        7-Day Forecast {wardNumber ? `- Ward ${wardNumber}` : ''}
+        7-Day Forecast {wardNumber && wardNumber > 0 ? `- Ward ${wardNumber}` : ''}
       </h3>
       <p className="text-xs text-gray-500 mb-4">Predicted daily complaints using exponential smoothing</p>
+      {historicalData.length === 0 ? (
+        <div className="h-64 flex items-center justify-center text-sm text-gray-500">
+          No reports submitted yet to forecast.
+        </div>
+      ) : (
       <div className="h-64">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart
@@ -94,6 +99,7 @@ export const ForecastChart: React.FC<ForecastChartProps> = ({
           </LineChart>
         </ResponsiveContainer>
       </div>
+      )}
     </div>
   );
 };

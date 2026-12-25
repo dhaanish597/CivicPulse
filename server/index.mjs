@@ -17,6 +17,7 @@ import { runPipeline } from './agents/orchestrator.mjs';
 import { loadWardReference, getLocalityByCoordinates, getLocalityByName } from './data/localities.mjs';
 import { reverseGeocode, searchPlaces } from './geocode.mjs';
 import {
+  getDb,
   listComplaints,
   getComplaintById,
   listStatusEvents,
@@ -26,14 +27,12 @@ import {
   getLatestCitizenProofEvidence,
   updateVerification,
   getVerificationStats,
-  getDemoReportCandidates,
   getMetricsSummary,
 } from './db.mjs';
 import { classifyImage } from './nvidia.mjs';
 import { runResolution } from './agents/resolutionAgent.mjs';
 import { runRouteAdvisor } from './agents/routeAgent.mjs';
 import { runVerification } from './agents/verificationAgent.mjs';
-import { seedIfEmpty } from './seed.mjs';
 import { startTelegramBot } from './telegramBot.mjs';
 import { generateId, getStatus, normalizeImageInput, redactError } from './utils.mjs';
 
@@ -111,7 +110,7 @@ function extFromMime(mimeType) {
 }
 
 dotenv.config({ path: path.join(root, '.env'), quiet: true });
-seedIfEmpty();
+getDb();
 startTelegramBot().catch((error) => {
   console.error('Telegram bot failed to start:', redactError(error));
 });
@@ -376,16 +375,6 @@ app.get('/api/verification-stats', (_req, res) => {
 // call, never per cache hit).
 app.get('/api/metrics/summary', (_req, res) => {
   res.json(getMetricsSummary());
-});
-
-// Round 2 Task 4, Step 8: backs TrackMyReports.tsx's "Demo data — load
-// sample reports" button. Returns up to 3 real complaints currently in the
-// DB — one in an early/active state, one 'resolution_claimed', one
-// 'disputed' — omitting any slot that doesn't exist yet (see
-// getDemoReportCandidates in db.mjs for why this is looked up dynamically
-// rather than hardcoded). No DB write, no auth, read-only.
-app.get('/api/demo-reports', (_req, res) => {
-  res.json(getDemoReportCandidates());
 });
 
 app.post('/api/route-check', async (req, res) => {
