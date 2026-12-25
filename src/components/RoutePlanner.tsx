@@ -1,47 +1,84 @@
 import React, { useState } from 'react';
-import { Map, MapPin, Navigation, AlertTriangle, Loader2 } from 'lucide-react';
+import { Map, MapPin, Navigation, AlertTriangle, Loader2, Search } from 'lucide-react';
 import { hyderabadLocalities } from '../data/hyderabadLocalities';
+import { PlaceSearchResult, searchPlaces } from '../services';
+import { Complaint } from '../types';
 import { MapView } from './MapView';
+
+interface RoutePoint {
+  label: string;
+  lat: number;
+  lng: number;
+}
 
 interface RouteResult {
   route: { points: [number, number][] };
   riskScore: 'green' | 'amber' | 'red';
-  flaggedComplaints: any[];
+  flaggedComplaints: Complaint[];
   advisory: string;
   alternativeRouteIndex?: number;
   alternativeRoutes?: { points: [number, number][] }[];
 }
 
 export const RoutePlanner: React.FC = () => {
-  const [originStr, setOriginStr] = useState('');
-  const [destStr, setDestStr] = useState('');
+  const [originPoint, setOriginPoint] = useState<RoutePoint | null>(null);
+  const [destPoint, setDestPoint] = useState<RoutePoint | null>(null);
+  const [originQuery, setOriginQuery] = useState('');
+  const [destQuery, setDestQuery] = useState('');
+  const [originHits, setOriginHits] = useState<PlaceSearchResult[]>([]);
+  const [destHits, setDestHits] = useState<PlaceSearchResult[]>([]);
+  const [searchingOrigin, setSearchingOrigin] = useState(false);
+  const [searchingDest, setSearchingDest] = useState(false);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<RouteResult | null>(null);
   const [error, setError] = useState('');
 
+  const handleSearchPoint = async (which: 'origin' | 'dest') => {
+    const query = (which === 'origin' ? originQuery : destQuery).trim();
+    if (query.length < 2) return;
+    if (which === 'origin') setSearchingOrigin(true);
+    else setSearchingDest(true);
+    setError('');
+    try {
+      const hits = await searchPlaces(query, 5);
+      if (which === 'origin') setOriginHits(hits);
+      else setDestHits(hits);
+      if (hits.length === 0) setError('No matching locations found.');
+    } finally {
+      if (which === 'origin') setSearchingOrigin(false);
+      else setSearchingDest(false);
+    }
+  };
+
+  const handlePreset = (which: 'origin' | 'dest', localityName: string) => {
+    const found = hyderabadLocalities.find((l) => l.locality === localityName);
+    if (!found) return;
+    const pt = { label: found.locality, lat: found.lat, lng: found.lng };
+    if (which === 'origin') {
+      setOriginPoint(pt);
+      setOriginHits([]);
+      setOriginQuery(found.locality);
+    } else {
+      setDestPoint(pt);
+      setDestHits([]);
+      setDestQuery(found.locality);
+    }
+  };
+
   const handleCheck = async () => {
-    if (!originStr || !destStr) return;
+    if (!originPoint || !destPoint) return;
     setLoading(true);
     setError('');
-    
-    const oLoc = hyderabadLocalities.find(l => l.locality === originStr);
-    const dLoc = hyderabadLocalities.find(l => l.locality === destStr);
-    
-    if (!oLoc || !dLoc) {
-      setError('Please select valid localities');
-      setLoading(false);
-      return;
-    }
 
     try {
       const res = await fetch(`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5173'}/api/route-check`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          originLat: oLoc.lat,
-          originLng: oLoc.lng,
-          destLat: dLoc.lat,
-          destLng: dLoc.lng
+          originLat: originPoint.lat,
+          originLng: originPoint.lng,
+          destLat: destPoint.lat,
+          destLng: destPoint.lng,
         })
       });
       if (!res.ok) throw new Error('Routing service unavailable. Please try again.');
@@ -84,29 +121,115 @@ export const RoutePlanner: React.FC = () => {
           </div>
 
           <div className="space-y-4">
-            <div>
-              <label className="text-sm font-medium text-gray-700 mb-1 block">Origin</label>
-              <select 
-                className="w-full p-2 border border-gray-200 rounded-lg shadow-sm focus:ring-[#0E5C56] focus:border-brand-teal outline-none"
-                value={originStr}
-                onChange={e => setOriginStr(e.target.value)}
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-gray-700 block">Origin</label>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={originQuery}
+                  onChange={(e) => setOriginQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      void handleSearchPoint('origin');
+                    }
+                  }}
+                  placeholder="Search any starting place..."
+                  className="flex-1 p-2 border border-gray-200 rounded-lg text-sm focus:ring-[#0E5C56] focus:border-brand-teal outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => void handleSearchPoint('origin')}
+                  disabled={searchingOrigin || originQuery.trim().length < 2}
+                  className="px-3 py-2 rounded-lg border border-gray-200 hover:bg-gray-50 disabled:opacity-50"
+                >
+                  {searchingOrigin ? <Loader2 className="animate-spin" size={16} /> : <Search size={16} />}
+                </button>
+              </div>
+              {originHits.length > 0 && (
+                <ul className="border border-gray-200 rounded-lg divide-y divide-gray-100 max-h-40 overflow-y-auto">
+                  {originHits.map((hit, idx) => (
+                    <li key={`${hit.lat}-${hit.lng}-${idx}`}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOriginPoint({ label: hit.locality, lat: hit.lat, lng: hit.lng });
+                          setOriginQuery(hit.locality);
+                          setOriginHits([]);
+                        }}
+                        className="w-full text-left px-3 py-1.5 text-xs hover:bg-teal-50"
+                      >
+                        <div className="font-medium text-brand-navy">{hit.locality}</div>
+                        <div className="text-gray-500 truncate">{hit.label}</div>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <select
+                className="w-full p-2 border border-gray-200 rounded-lg text-xs text-gray-600 focus:ring-[#0E5C56] focus:border-brand-teal outline-none"
+                value={originPoint && hyderabadLocalities.some((l) => l.locality === originPoint.label) ? originPoint.label : ''}
+                onChange={(e) => handlePreset('origin', e.target.value)}
               >
-                <option value="">Select starting point...</option>
-                {hyderabadLocalities.map(l => (
+                <option value="">Or quick preset (Hyderabad)...</option>
+                {hyderabadLocalities.map((l) => (
                   <option key={l.ward} value={l.locality}>{l.locality}</option>
                 ))}
               </select>
             </div>
 
-            <div>
-              <label className="text-sm font-medium text-gray-700 mb-1 block">Destination</label>
-              <select 
-                className="w-full p-2 border border-gray-200 rounded-lg shadow-sm focus:ring-[#0E5C56] focus:border-brand-teal outline-none"
-                value={destStr}
-                onChange={e => setDestStr(e.target.value)}
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-gray-700 block">Destination</label>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={destQuery}
+                  onChange={(e) => setDestQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      void handleSearchPoint('dest');
+                    }
+                  }}
+                  placeholder="Search any destination..."
+                  className="flex-1 p-2 border border-gray-200 rounded-lg text-sm focus:ring-[#0E5C56] focus:border-brand-teal outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => void handleSearchPoint('dest')}
+                  disabled={searchingDest || destQuery.trim().length < 2}
+                  className="px-3 py-2 rounded-lg border border-gray-200 hover:bg-gray-50 disabled:opacity-50"
+                >
+                  {searchingDest ? <Loader2 className="animate-spin" size={16} /> : <Search size={16} />}
+                </button>
+              </div>
+              {destHits.length > 0 && (
+                <ul className="border border-gray-200 rounded-lg divide-y divide-gray-100 max-h-40 overflow-y-auto">
+                  {destHits.map((hit, idx) => (
+                    <li key={`${hit.lat}-${hit.lng}-${idx}`}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setDestPoint({ label: hit.locality, lat: hit.lat, lng: hit.lng });
+                          setDestQuery(hit.locality);
+                          setDestHits([]);
+                        }}
+                        className="w-full text-left px-3 py-1.5 text-xs hover:bg-teal-50"
+                      >
+                        <div className="font-medium text-brand-navy">{hit.locality}</div>
+                        <div className="text-gray-500 truncate">{hit.label}</div>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <select
+                className="w-full p-2 border border-gray-200 rounded-lg text-xs text-gray-600 focus:ring-[#0E5C56] focus:border-brand-teal outline-none"
+                value={destPoint && hyderabadLocalities.some((l) => l.locality === destPoint.label) ? destPoint.label : ''}
+                onChange={(e) => handlePreset('dest', e.target.value)}
               >
-                <option value="">Select destination...</option>
-                {hyderabadLocalities.map(l => (
+                <option value="">Or quick preset (Hyderabad)...</option>
+                {hyderabadLocalities.map((l) => (
                   <option key={l.ward} value={l.locality}>{l.locality}</option>
                 ))}
               </select>
@@ -114,9 +237,9 @@ export const RoutePlanner: React.FC = () => {
 
             <button
               onClick={handleCheck}
-              disabled={loading || !originStr || !destStr}
+              disabled={loading || !originPoint || !destPoint}
               className={`w-full py-3 px-4 rounded-xl flex items-center justify-center gap-2 font-medium transition-all ${
-                loading || !originStr || !destStr ? 'bg-gray-100 text-gray-400' : 'bg-brand-teal text-white hover:bg-[#0a4a45] shadow-sm'
+                loading || !originPoint || !destPoint ? 'bg-gray-100 text-gray-400' : 'bg-brand-teal text-white hover:bg-[#0a4a45] shadow-sm'
               }`}
             >
               {loading ? <Loader2 className="animate-spin" size={18} /> : <Navigation size={18} />}
@@ -143,7 +266,7 @@ export const RoutePlanner: React.FC = () => {
                   <div className="mt-4 pt-4 border-t border-gray-100">
                      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Hazards on Route</p>
                      <ul className="space-y-2">
-                       {result.flaggedComplaints.slice(0, 3).map((c: any) => (
+                       {result.flaggedComplaints.slice(0, 3).map((c) => (
                          <li key={c.id} className="text-sm text-gray-700 flex items-center gap-2">
                            <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
                            {c.category} ({c.locality})
@@ -167,6 +290,11 @@ export const RoutePlanner: React.FC = () => {
             complaints={result.flaggedComplaints} 
             route={result.route} 
             routeColor={getRiskColor(result.riskScore)}
+            centerLocation={originPoint && destPoint ? {
+              lat: (originPoint.lat + destPoint.lat) / 2,
+              lng: (originPoint.lng + destPoint.lng) / 2,
+            } : undefined}
+            zoom={12}
             height="500px" 
           />
         ) : (

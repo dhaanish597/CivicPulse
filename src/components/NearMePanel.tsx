@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { LocateFixed, Loader2, MapPin, Navigation } from 'lucide-react';
 import { Complaint, UserLocation } from '../types';
-import { hyderabadLocalities } from '../data/hyderabadLocalities';
-import { fetchNearbyIssues } from '../services';
+import { hyderabadLocalities, resolveLocalityByCoordinates } from '../data/hyderabadLocalities';
+import { fetchNearbyIssues, reverseGeocode } from '../services';
 import { categoryColors } from '../data/categoryColors';
 
 interface NearMePanelProps {
@@ -28,12 +28,30 @@ export const NearMePanel: React.FC<NearMePanelProps> = ({ onLocationChange }) =>
     setIsLoading(true);
     navigator.geolocation.getCurrentPosition(
       async (position) => {
-        const location: UserLocation = {
-          lat: position.coords.latitude,
-          lng: position.coords.longitude,
-          label: 'Current browser location',
-          source: 'geolocation',
-        };
+        const lat = position.coords.latitude;
+        const lng = position.coords.longitude;
+        const match = resolveLocalityByCoordinates(lat, lng);
+        let location: UserLocation;
+        if (match) {
+          location = {
+            lat,
+            lng,
+            ward: match.locality.ward,
+            locality: match.locality.locality,
+            label: `${match.locality.locality}, Ward ${match.locality.ward}`,
+            source: 'geolocation',
+          };
+        } else {
+          const geo = await reverseGeocode(lat, lng);
+          location = {
+            lat,
+            lng,
+            ward: 0,
+            locality: geo.locality,
+            label: geo.locality,
+            source: 'geolocation',
+          };
+        }
         onLocationChange(location);
         setActiveLabel(location.label);
         await loadNearby(location.lat, location.lng);
@@ -41,7 +59,7 @@ export const NearMePanel: React.FC<NearMePanelProps> = ({ onLocationChange }) =>
       () => {
         setIsLoading(false);
         setShowManualFallback(true);
-        setError('Location access was denied. Pick a Hyderabad locality instead.');
+        setError('Location access was denied. Search any area above or pick a preset.');
       },
       { enableHighAccuracy: true, timeout: 10000 },
     );
@@ -117,7 +135,7 @@ export const NearMePanel: React.FC<NearMePanelProps> = ({ onLocationChange }) =>
             defaultValue=""
             className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0E5C56]"
           >
-            <option value="" disabled>Select a Hyderabad locality</option>
+            <option value="" disabled>Quick presets (Hyderabad)</option>
             {hyderabadLocalities.map((locality) => (
               <option key={locality.ward} value={locality.ward}>
                 Ward {locality.ward} - {locality.locality}
@@ -155,8 +173,8 @@ export const NearMePanel: React.FC<NearMePanelProps> = ({ onLocationChange }) =>
                     {formatDistance(issue.distanceKm)} away · {issue.daysOpen} day{issue.daysOpen === 1 ? '' : 's'} open · Open
                   </div>
                 </div>
-                <span className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded">
-                  Ward {issue.ward}
+                <span className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded max-w-[140px] truncate">
+                  {issue.ward > 0 ? `Ward ${issue.ward}` : issue.locality}
                 </span>
               </div>
             ))

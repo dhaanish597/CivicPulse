@@ -100,7 +100,7 @@ function buildPrompt(question, lat, lng) {
     : 'No user coordinates were provided. If the user asks about nearby issues, explain that location access is needed.';
 
   return [
-    'You are CivicPulse, a municipal operations assistant for Hyderabad civic complaints.',
+    'You are CivicPulse, a municipal operations assistant for civic complaints in any area (with detailed GHMC ward/circle data loaded for Hyderabad).',
     'Use the available tools when the question asks about nearby issues, ward summaries, hotspots, forecasts, or dispatch priority.',
     'Ground every answer in tool results. Do not invent complaint rows or live city data.',
     locationLine,

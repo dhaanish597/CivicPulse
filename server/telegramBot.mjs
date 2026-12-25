@@ -17,8 +17,8 @@ export async function startTelegramBot() {
   bot.start((ctx) => ctx.reply(
     [
       'Welcome to CivicPulse.',
-      'Share your location or type one of the supported Hyderabad locality names, then send a civic issue photo with an optional caption.',
-      `Supported localities: ${localities.map((item) => item.locality).join(', ')}`,
+      'Share your GPS location from anywhere, or type a preset locality name, then send a civic issue photo with an optional caption.',
+      `Preset localities: ${localities.map((item) => item.locality).join(', ')}`,
     ].join('\n\n'),
     locationKeyboard(),
   ));
@@ -37,7 +37,7 @@ export async function startTelegramBot() {
   bot.on('text', (ctx) => {
     const locality = getLocalityByName(ctx.message.text);
     if (!locality) {
-      return ctx.reply('I did not recognize that locality. Share your location or type a supported locality name.', locationKeyboard());
+      return ctx.reply('Share your GPS location for any area worldwide, or type one of the preset locality names.', locationKeyboard());
     }
 
     chatLocations.set(ctx.chat.id, {

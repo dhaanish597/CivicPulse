@@ -14,7 +14,8 @@ import {
 } from './analytics.mjs';
 import { answerWithTools } from './agents/conversationalAgent.mjs';
 import { runPipeline } from './agents/orchestrator.mjs';
-import { loadWardReference } from './data/localities.mjs';
+import { loadWardReference, getLocalityByCoordinates, getLocalityByName } from './data/localities.mjs';
+import { reverseGeocode, searchPlaces } from './geocode.mjs';
 import {
   listComplaints,
   getComplaintById,
@@ -152,9 +153,43 @@ app.get('/api/complaints', (req, res) => {
   res.json(listComplaints(req.query));
 });
 
+app.get('/api/geocode/reverse', async (req, res) => {
+  const lat = Number(req.query.lat);
+  const lng = Number(req.query.lng);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+    return res.status(400).json({ error: 'Valid lat and lng query parameters are required.' });
+  }
+
+  const result = await reverseGeocode(lat, lng);
+  res.json(result);
+});
+
+app.get('/api/geocode/search', async (req, res) => {
+  const query = typeof req.query.q === 'string' ? req.query.q.trim() : '';
+  if (query.length < 2) {
+    return res.json([]);
+  }
+
+  const results = await searchPlaces(query, Number(req.query.limit) || 5);
+  res.json(results);
+});
+
 app.post('/api/complaints', async (req, res) => {
   try {
-    const result = await runPipeline(req.body ?? {});
+    const body = { ...(req.body ?? {}) };
+    const lat = body.lat !== undefined && body.lat !== null && body.lat !== '' ? Number(body.lat) : NaN;
+    const lng = body.lng !== undefined && body.lng !== null && body.lng !== '' ? Number(body.lng) : NaN;
+    const hasCoords = Number.isFinite(lat) && Number.isFinite(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
+    const rawLocality = typeof body.locality === 'string' ? body.locality.trim() : '';
+    const isMissingOrStalePreset = !rawLocality || Boolean(getLocalityByName(rawLocality));
+
+    if (hasCoords && !getLocalityByCoordinates(lat, lng) && isMissingOrStalePreset) {
+      const geo = await reverseGeocode(lat, lng);
+      body.locality = geo.locality;
+      body.ward = 0;
+    }
+
+    const result = await runPipeline(body);
     res.status(201).json(result);
   } catch (error) {
     const status = getStatus(error);

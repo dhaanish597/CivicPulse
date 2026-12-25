@@ -194,7 +194,7 @@ export function listComplaints(filters = {}, database = getDb()) {
   const where = [];
   const params = {};
 
-  if (filters.ward) {
+  if (filters.ward !== undefined && filters.ward !== null && filters.ward !== '') {
     where.push('ward = @ward');
     params.ward = Number(filters.ward);
   }

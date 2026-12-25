@@ -251,7 +251,10 @@ export const CityAdmin: React.FC<CityAdminProps> = ({ complaints, snapshotVerifi
                       <div key={c.id} className="flex items-center justify-between gap-3 text-sm border-b border-gray-50 pb-2">
                         <div className="min-w-0">
                           <span className="font-medium text-brand-navy">{c.category}</span>
-                          <span className="text-gray-400"> · Ward {c.ward}{c.wardName ? ` (${c.wardName})` : ''}</span>
+                          <span className="text-gray-400">
+                            {' · '}
+                            {c.ward > 0 ? `Ward ${c.ward}${c.wardName ? ` (${c.wardName})` : ''}` : c.locality}
+                          </span>
                         </div>
                         <span className="text-xs text-gray-400 shrink-0">{c.id}</span>
                       </div>

@@ -160,18 +160,35 @@ export async function executeTool(name, args = {}) {
     case 'check_route': {
       const { runRouteAdvisor } = await import('./routeAgent.mjs');
       const { getLocalityByName } = await import('../data/localities.mjs');
+      const { searchPlaces } = await import('../geocode.mjs');
       
       let oLat = args._userLat, oLng = args._userLng;
       if (args.origin && args.origin !== 'my_location') {
         const oLoc = getLocalityByName(args.origin);
-        if (oLoc) { oLat = oLoc.lat; oLng = oLoc.lng; }
+        if (oLoc) {
+          oLat = oLoc.lat;
+          oLng = oLoc.lng;
+        } else {
+          const hits = await searchPlaces(args.origin, 1);
+          if (hits[0]) { oLat = hits[0].lat; oLng = hits[0].lng; }
+        }
       }
-      if (!oLat || !oLng) return { error: `Could not resolve origin location: ${args.origin}` };
+      if (!Number.isFinite(Number(oLat)) || !Number.isFinite(Number(oLng))) {
+        return { error: `Could not resolve origin location: ${args.origin}` };
+      }
 
       let dLat, dLng;
       const dLoc = getLocalityByName(args.destination);
-      if (dLoc) { dLat = dLoc.lat; dLng = dLoc.lng; }
-      if (!dLat || !dLng) return { error: `Could not resolve destination location: ${args.destination}` };
+      if (dLoc) {
+        dLat = dLoc.lat;
+        dLng = dLoc.lng;
+      } else {
+        const hits = await searchPlaces(args.destination, 1);
+        if (hits[0]) { dLat = hits[0].lat; dLng = hits[0].lng; }
+      }
+      if (!Number.isFinite(Number(dLat)) || !Number.isFinite(Number(dLng))) {
+        return { error: `Could not resolve destination location: ${args.destination}` };
+      }
 
       const result = await runRouteAdvisor(oLat, oLng, dLat, dLng);
       return {

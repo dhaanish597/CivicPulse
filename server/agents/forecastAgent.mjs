@@ -1,7 +1,10 @@
 import { computeDailyCounts, forecastNext7Days } from '../analytics.mjs';
+import { formatAreaLabel } from '../data/localities.mjs';
 
-export function runForecastAnalysis(complaints, ward) {
-  const wardComplaints = complaints.filter((complaint) => complaint.ward === ward);
+export function runForecastAnalysis(complaints, ward, locality = '') {
+  const wardComplaints = Number(ward) > 0
+    ? complaints.filter((complaint) => complaint.ward === ward)
+    : complaints.filter((complaint) => complaint.ward === 0 && complaint.locality === locality);
   const dailyCounts = computeDailyCounts(wardComplaints.map((complaint) => complaint.reportedAt));
   const forecast = forecastNext7Days(dailyCounts.map((day) => day.count));
   const expected = forecast.reduce((sum, value) => sum + value, 0);
@@ -10,6 +13,6 @@ export function runForecastAnalysis(complaints, ward) {
     dailyCounts,
     forecast,
     expected,
-    detail: `Ward ${ward} forecast expects ${expected} complaints over the next 7 days.`,
+    detail: `${formatAreaLabel(ward, locality || `Ward ${ward}`)} forecast expects ${expected} complaints over the next 7 days.`,
   };
 }

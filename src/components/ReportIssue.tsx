@@ -1,8 +1,14 @@
-import React, { useState, useRef } from 'react';
-import { Upload, MapPin, CheckCircle, AlertCircle, FileText } from 'lucide-react';
+import React, { useState, useRef, useEffect } from 'react';
+import { Upload, MapPin, CheckCircle, AlertCircle, FileText, Search, Loader2 } from 'lucide-react';
 import { AgentTrace, Complaint, UserLocation } from '../types';
 import { hyderabadLocalities, resolveLocalityByCoordinates } from '../data/hyderabadLocalities';
-import { createComplaint } from '../services';
+import {
+  createComplaint,
+  formatCoordinates,
+  PlaceSearchResult,
+  reverseGeocode,
+  searchPlaces,
+} from '../services';
 import { AgentActivityPanel } from './AgentActivityPanel';
 import { NearMePanel } from './NearMePanel';
 
@@ -22,6 +28,10 @@ export const ReportIssue: React.FC<ReportIssueProps> = ({ onSubmit, userLocation
   const [showSuccess, setShowSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [dragActive, setDragActive] = useState(false);
+  const [placeQuery, setPlaceQuery] = useState('');
+  const [placeResults, setPlaceResults] = useState<PlaceSearchResult[]>([]);
+  const [isSearchingPlace, setIsSearchingPlace] = useState(false);
+  const [reverseLabel, setReverseLabel] = useState<{ key: string; locality: string; displayName: string } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const errorTimeoutRef = useRef<number | null>(null);
 
@@ -31,28 +41,69 @@ export const ReportIssue: React.FC<ReportIssueProps> = ({ onSubmit, userLocation
     }
 
     if (userLocation.source === 'manual' && userLocation.ward !== undefined && userLocation.locality) {
-      const matched = hyderabadLocalities.find((item) => item.ward === userLocation.ward);
-      if (matched) {
-        return { status: 'manual' as const, locality: matched, lat: matched.lat, lng: matched.lng };
+      if (userLocation.ward > 0) {
+        const matched = hyderabadLocalities.find((item) => item.ward === userLocation.ward);
+        if (matched) {
+          return { status: 'manual' as const, ward: matched.ward, locality: matched.locality, lat: matched.lat, lng: matched.lng };
+        }
+      } else {
+        return {
+          status: 'custom_area' as const,
+          ward: 0,
+          locality: userLocation.locality,
+          lat: userLocation.lat,
+          lng: userLocation.lng,
+        };
       }
     }
 
     const gpsMatch = resolveLocalityByCoordinates(userLocation.lat, userLocation.lng);
-    if (!gpsMatch) {
-      return { status: 'outside_hyderabad' as const, lat: userLocation.lat, lng: userLocation.lng };
+    if (gpsMatch) {
+      return {
+        status: 'resolved_gps' as const,
+        ward: gpsMatch.locality.ward,
+        locality: gpsMatch.locality.locality,
+        distanceKm: gpsMatch.distanceKm,
+        lat: userLocation.lat,
+        lng: userLocation.lng,
+      };
     }
 
+    const coordKey = `${userLocation.lat.toFixed(3)},${userLocation.lng.toFixed(3)}`;
+    const geocoded = reverseLabel?.key === coordKey ? reverseLabel : null;
+    const areaName = geocoded?.locality
+      || (userLocation.locality && userLocation.locality !== 'Current browser location'
+        ? userLocation.locality
+        : formatCoordinates(userLocation.lat, userLocation.lng));
+
     return {
-      status: 'resolved_gps' as const,
-      locality: gpsMatch.locality,
-      distanceKm: gpsMatch.distanceKm,
+      status: 'global_gps' as const,
+      ward: 0,
+      locality: areaName,
+      displayName: geocoded?.displayName ?? areaName,
       lat: userLocation.lat,
       lng: userLocation.lng,
     };
-  }, [userLocation]);
+  }, [userLocation, reverseLabel]);
 
-  const canSubmitLocation =
-    resolvedLocation.status === 'manual' || resolvedLocation.status === 'resolved_gps';
+  useEffect(() => {
+    if (!userLocation || userLocation.source !== 'geolocation') return;
+    if (resolveLocalityByCoordinates(userLocation.lat, userLocation.lng)) return;
+
+    const coordKey = `${userLocation.lat.toFixed(3)},${userLocation.lng.toFixed(3)}`;
+    if (reverseLabel?.key === coordKey) return;
+
+    let cancelled = false;
+    reverseGeocode(userLocation.lat, userLocation.lng).then((geo) => {
+      if (cancelled) return;
+      setReverseLabel({ key: coordKey, locality: geo.locality, displayName: geo.displayName });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [userLocation, reverseLabel]);
+
+  const canSubmitLocation = resolvedLocation.status !== 'unset';
 
   const handleManualLocality = (wardValue: string) => {
     const ward = Number(wardValue);
@@ -67,6 +118,38 @@ export const ReportIssue: React.FC<ReportIssueProps> = ({ onSubmit, userLocation
       label: `${locality.locality}, Ward ${locality.ward}`,
       source: 'manual',
     });
+    setPlaceResults([]);
+    setPlaceQuery('');
+    setErrorMessage('');
+  };
+
+  const handlePlaceSearch = async () => {
+    const trimmed = placeQuery.trim();
+    if (trimmed.length < 2) return;
+    setIsSearchingPlace(true);
+    try {
+      const hits = await searchPlaces(trimmed, 5);
+      setPlaceResults(hits);
+      if (hits.length === 0) {
+        showErrorToast('No matching places found. Try a broader city, street, or neighborhood.');
+      }
+    } finally {
+      setIsSearchingPlace(false);
+    }
+  };
+
+  const handleSelectPlace = (place: PlaceSearchResult) => {
+    const gpsMatch = resolveLocalityByCoordinates(place.lat, place.lng);
+    onLocationChange({
+      lat: place.lat,
+      lng: place.lng,
+      ward: gpsMatch ? gpsMatch.locality.ward : 0,
+      locality: gpsMatch ? gpsMatch.locality.locality : place.locality,
+      label: gpsMatch ? `${gpsMatch.locality.locality}, Ward ${gpsMatch.locality.ward}` : place.locality,
+      source: 'manual',
+    });
+    setPlaceResults([]);
+    setPlaceQuery('');
     setErrorMessage('');
   };
 
@@ -115,14 +198,7 @@ export const ReportIssue: React.FC<ReportIssueProps> = ({ onSubmit, userLocation
     if (isSubmitting || (!photoFile && !textNote.trim())) return;
 
     if (resolvedLocation.status === 'unset') {
-      showErrorToast('Please detect your location or select a Hyderabad locality before submitting.');
-      return;
-    }
-
-    if (resolvedLocation.status === 'outside_hyderabad') {
-      showErrorToast(
-        'Your GPS coordinates are outside Hyderabad / GHMC. Select a Hyderabad locality manually to submit.',
-      );
+      showErrorToast('Please detect your location, search an area, or pick a preset before submitting.');
       return;
     }
 
@@ -133,8 +209,8 @@ export const ReportIssue: React.FC<ReportIssueProps> = ({ onSubmit, userLocation
       const result = await createComplaint({
         textNote,
         photoFile,
-        ward: resolvedLocation.locality.ward,
-        locality: resolvedLocation.locality.locality,
+        ward: resolvedLocation.ward,
+        locality: resolvedLocation.locality,
         lat: resolvedLocation.lat,
         lng: resolvedLocation.lng,
         source: 'Citizen App',
@@ -256,59 +332,91 @@ export const ReportIssue: React.FC<ReportIssueProps> = ({ onSubmit, userLocation
             />
           </div>
 
-          <div
-            className={`rounded-lg px-4 py-3 space-y-3 border ${
-              resolvedLocation.status === 'outside_hyderabad'
-                ? 'bg-amber-50 border-amber-200'
-                : 'bg-gray-50 border-transparent'
-            }`}
-          >
+          <div className="rounded-lg px-4 py-3 space-y-3 border bg-gray-50 border-gray-100">
             <div className="flex items-start gap-3">
-              <MapPin
-                size={20}
-                className={resolvedLocation.status === 'outside_hyderabad' ? 'text-amber-600 mt-0.5' : 'text-brand-teal mt-0.5'}
-              />
+              <MapPin size={20} className="text-brand-teal mt-0.5 shrink-0" />
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-gray-700">
-                  {resolvedLocation.status === 'outside_hyderabad'
-                    ? 'Location Outside Hyderabad Service Area'
-                    : resolvedLocation.status === 'unset'
-                      ? 'Location Required'
-                      : 'Location Selected'}
+                  {resolvedLocation.status === 'unset' ? 'Location Required' : 'Location Selected'}
                 </p>
                 {resolvedLocation.status === 'unset' && (
                   <p className="text-xs text-gray-500">
-                    Use GPS detection below or pick a Hyderabad locality manually.
+                    Search any city/neighborhood below, use GPS detection, or pick a quick preset.
                   </p>
                 )}
                 {resolvedLocation.status === 'manual' && (
                   <p className="text-xs text-gray-500">
-                    {resolvedLocation.locality.locality}, Ward {resolvedLocation.locality.ward} (manual selection)
+                    {resolvedLocation.locality}, Ward {resolvedLocation.ward} (preset locality)
+                  </p>
+                )}
+                {resolvedLocation.status === 'custom_area' && (
+                  <p className="text-xs text-gray-500">
+                    {resolvedLocation.locality} ({resolvedLocation.lat.toFixed(4)}, {resolvedLocation.lng.toFixed(4)})
                   </p>
                 )}
                 {resolvedLocation.status === 'resolved_gps' && (
                   <p className="text-xs text-gray-500">
-                    {resolvedLocation.locality.locality}, Ward {resolvedLocation.locality.ward} · GPS ({resolvedLocation.lat.toFixed(4)}, {resolvedLocation.lng.toFixed(4)}, {resolvedLocation.distanceKm.toFixed(1)} km from locality centroid)
+                    {resolvedLocation.locality}, Ward {resolvedLocation.ward} · GPS ({resolvedLocation.lat.toFixed(4)}, {resolvedLocation.lng.toFixed(4)}, {resolvedLocation.distanceKm.toFixed(1)} km from centroid)
                   </p>
                 )}
-                {resolvedLocation.status === 'outside_hyderabad' && (
-                  <p className="text-xs text-amber-800">
-                    GPS coordinates ({resolvedLocation.lat.toFixed(4)}, {resolvedLocation.lng.toFixed(4)}) are outside the Hyderabad / GHMC service area and are not assigned to any ward. Pick a Hyderabad locality below to submit.
+                {resolvedLocation.status === 'global_gps' && (
+                  <p className="text-xs text-gray-500">
+                    {resolvedLocation.locality} · GPS ({resolvedLocation.lat.toFixed(4)}, {resolvedLocation.lng.toFixed(4)})
                   </p>
                 )}
               </div>
             </div>
 
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={placeQuery}
+                onChange={(event) => setPlaceQuery(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter') {
+                    event.preventDefault();
+                    void handlePlaceSearch();
+                  }
+                }}
+                placeholder="Search any area, street, or city worldwide..."
+                className="flex-1 px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0E5C56]"
+              />
+              <button
+                type="button"
+                onClick={() => void handlePlaceSearch()}
+                disabled={isSearchingPlace || placeQuery.trim().length < 2}
+                className="px-3 py-2 rounded-lg bg-white border border-gray-200 text-gray-700 hover:bg-gray-100 disabled:opacity-50 flex items-center gap-1 text-sm"
+              >
+                {isSearchingPlace ? <Loader2 size={15} className="animate-spin" /> : <Search size={15} />}
+                Search
+              </button>
+            </div>
+
+            {placeResults.length > 0 && (
+              <ul className="bg-white border border-gray-200 rounded-lg divide-y divide-gray-100 max-h-48 overflow-y-auto">
+                {placeResults.map((place, idx) => (
+                  <li key={`${place.lat}-${place.lng}-${idx}`}>
+                    <button
+                      type="button"
+                      onClick={() => handleSelectPlace(place)}
+                      className="w-full text-left px-3 py-2 text-xs hover:bg-teal-50 transition-colors"
+                    >
+                      <div className="font-medium text-brand-navy">{place.locality}</div>
+                      <div className="text-gray-500 truncate">{place.label}</div>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+
             <select
-              aria-label="Select Hyderabad locality"
-              value={canSubmitLocation ? resolvedLocation.locality.ward : ''}
+              aria-label="Quick locality presets (Hyderabad)"
+              value={resolvedLocation.status === 'manual' || resolvedLocation.status === 'resolved_gps' ? resolvedLocation.ward : ''}
               onChange={(event) => handleManualLocality(event.target.value)}
               className="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0E5C56]"
             >
               <option value="" disabled>
-                {resolvedLocation.status === 'outside_hyderabad'
-                  ? 'Select a Hyderabad locality manually to continue'
-                  : 'Select or override Hyderabad locality'}
+                Or pick a quick preset (Hyderabad)
               </option>
               {hyderabadLocalities.map((locality) => (
                 <option key={locality.ward} value={locality.ward}>

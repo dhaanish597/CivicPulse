@@ -29,15 +29,30 @@ export async function runResolution(complaint, status, actor = 'agent', note = n
 
 async function generateLead(complaint) {
   const complaints = listComplaints();
-  const wardComplaints = complaints.filter(c => c.ward === complaint.ward && c.category === complaint.category && c.id !== complaint.id && c.status !== 'resolved');
+  const wardComplaints = complaints.filter((c) => (
+    Number(complaint.ward) > 0
+      ? c.ward === complaint.ward
+      : c.ward === 0 && c.locality === complaint.locality
+  ) && c.category === complaint.category && c.id !== complaint.id && c.status !== 'resolved');
   const nearbySimilar = wardComplaints.filter(c => getDistance(c.lat, c.lng, complaint.lat, complaint.lng) <= 0.2);
   const hotspots = detectHotspots(complaints, 30);
-  const isHotspot = hotspots.some(h => h.ward === complaint.ward && h.category === complaint.category);
-  const rank = hotspots.findIndex(h => h.ward === complaint.ward) + 1;
+  const isHotspot = hotspots.some((h) => (
+    h.ward === complaint.ward
+    && h.category === complaint.category
+    && (Number(complaint.ward) > 0 || h.locality === complaint.locality)
+  ));
+  const rank = hotspots.findIndex((h) => (
+    h.ward === complaint.ward
+    && (Number(complaint.ward) > 0 || h.locality === complaint.locality)
+  )) + 1;
+
+  const areaLine = Number(complaint.ward) > 0
+    ? `Ward: ${complaint.ward} (${complaint.locality})`
+    : `Area: ${complaint.locality}`;
 
   const contextStr = [
     `Complaint: ${complaint.category} (Severity ${complaint.severity})`,
-    `Ward: ${complaint.ward} (${complaint.locality})`,
+    areaLine,
     `Days Open: ${complaint.daysOpen}`,
     `Nearby similar open complaints (within 200m): ${nearbySimilar.length}`,
     `Is active hotspot: ${isHotspot ? `Yes (Citywide Rank #${rank})` : 'No'}`,
@@ -99,7 +114,8 @@ function generateFallbackLead(complaint, nearbyCount, isHotspot) {
     return `${nearbyCount} similar open ${complaint.category} reports nearby. Investigate as a cluster.`;
   }
   if (isHotspot) {
-    return `Part of an active ${complaint.category} hotspot in Ward ${complaint.ward}. High priority for dispatch.`;
+    const label = Number(complaint.ward) > 0 ? `Ward ${complaint.ward}` : complaint.locality;
+    return `Part of an active ${complaint.category} hotspot in ${label}. High priority for dispatch.`;
   }
   return `Standard priority ${complaint.category} report. Address during next available route.`;
 }

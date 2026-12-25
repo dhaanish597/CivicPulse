@@ -1,4 +1,5 @@
 import { buildDispatchList } from '../analytics.mjs';
+import { formatAreaLabel } from '../data/localities.mjs';
 import { insertAgentTrace, insertComplaint, listComplaints, insertStatusEvent } from '../db.mjs';
 import { generateId } from '../utils.mjs';
 import { runClassification } from './classificationAgent.mjs';
@@ -24,7 +25,7 @@ export async function runPipeline(complaintInput) {
   const trace = [];
 
   const ingested = runIngestion(complaintInput);
-  addTrace(trace, 'Ingestion', `Accepted ${ingested.source} report for Ward ${ingested.ward} (${ingested.locality}) with ${ingested.image ? 'photo' : 'text-only'} evidence.`);
+  addTrace(trace, 'Ingestion', `Accepted ${ingested.source} report for ${formatAreaLabel(ingested.ward, ingested.locality)} with ${ingested.image ? 'photo' : 'text-only'} evidence.`);
 
   const classification = await runClassification(ingested, candidateId);
   addTrace(
@@ -53,7 +54,7 @@ export async function runPipeline(complaintInput) {
   const hotspot = runHotspotAnalysis(analyticsComplaints, analyticsComplaint);
   addTrace(trace, 'Hotspot', hotspot.detail);
 
-  const forecast = runForecastAnalysis(analyticsComplaints, analyticsComplaint.ward);
+  const forecast = runForecastAnalysis(analyticsComplaints, analyticsComplaint.ward, analyticsComplaint.locality);
   addTrace(trace, 'Forecast', forecast.detail);
 
   const urgency = runUrgencyAnalysis(analyticsComplaints, analyticsComplaint);
@@ -81,7 +82,10 @@ export async function runPipeline(complaintInput) {
   }
 
   const storedTrace = trace.map((item) => insertAgentTrace({ ...item, complaintId: complaint.id }));
-  const dispatchPreview = buildDispatchList(listComplaints({ ward: complaint.ward }), 3);
+  const dispatchPool = Number(complaint.ward) > 0
+    ? listComplaints({ ward: complaint.ward })
+    : listComplaints({ ward: 0 }).filter((item) => item.locality === complaint.locality);
+  const dispatchPreview = buildDispatchList(dispatchPool, 3);
 
   return {
     complaint,

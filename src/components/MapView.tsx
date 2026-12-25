@@ -1,5 +1,6 @@
+import { useEffect } from 'react';
 import L from 'leaflet';
-import { Circle, MapContainer, Marker, Popup, TileLayer, Polyline } from 'react-leaflet';
+import { Circle, MapContainer, Marker, Popup, TileLayer, Polyline, useMap } from 'react-leaflet';
 import { Complaint } from '../types';
 import { categoryColors } from '../data/categoryColors';
 import { hyderabadLocalities } from '../data/hyderabadLocalities';
@@ -29,15 +30,18 @@ export function MapView(props: MapViewProps) {
       : null;
 
   const defaultZoom = props.radiusKm ? 14 : zoom;
+  const targetCenter: [number, number] = center ? [center.lat, center.lng] : HYDERABAD_CENTER;
+  const targetZoom = scopedWard ? Math.max(defaultZoom, 13) : defaultZoom;
 
   return (
     <MapContainer
-      center={center ? [center.lat, center.lng] : HYDERABAD_CENTER}
-      zoom={scopedWard ? Math.max(defaultZoom, 13) : defaultZoom}
+      center={targetCenter}
+      zoom={targetZoom}
       scrollWheelZoom={false}
       className="z-0"
       style={{ height, width: '100%' }}
     >
+      <RecenterMap center={targetCenter} zoom={targetZoom} />
       <TileLayer attribution={OSM_ATTRIBUTION} url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
 
       {props.centerLocation && props.radiusKm && (
@@ -103,6 +107,17 @@ export function MapView(props: MapViewProps) {
       ))}
     </MapContainer>
   );
+}
+
+function RecenterMap({ center, zoom }: { center: [number, number]; zoom: number }) {
+  const map = useMap();
+  const [lat, lng] = center;
+
+  useEffect(() => {
+    map.setView([lat, lng], zoom, { animate: true });
+  }, [map, lat, lng, zoom]);
+
+  return null;
 }
 
 function createComplaintIcon(complaint: Complaint) {

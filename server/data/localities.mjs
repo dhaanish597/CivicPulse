@@ -92,6 +92,11 @@ export function getLocalityByCoordinates(lat, lng, maxDistanceKm = HYDERABAD_MAX
   return match.locality;
 }
 
+export function formatAreaLabel(ward, locality) {
+  const area = String(locality ?? '').trim() || 'Unknown area';
+  return Number(ward) > 0 ? `Ward ${ward} (${area})` : area;
+}
+
 // --- Real GHMC zone / circle / ward reference (Round 2, Orientation Finding #1/#2) ---
 //
 // server/data/ghmc_wards.json is authoritative when present: it was generated from a

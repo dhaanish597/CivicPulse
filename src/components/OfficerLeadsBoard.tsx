@@ -282,7 +282,7 @@ export const OfficerLeadsBoard: React.FC<OfficerLeadsBoardProps> = ({ ward, circ
   const [totalActiveCount, setTotalActiveCount] = useState(0);
   const [loading, setLoading] = useState(true);
 
-  const scopeLabel = circle ? `Circle ${circle}` : `Ward ${ward}`;
+  const scopeLabel = circle ? `Circle ${circle}` : ward ? `Ward ${ward}` : 'All Areas';
 
   const loadComplaints = async () => {
     if (!circle && !ward) {

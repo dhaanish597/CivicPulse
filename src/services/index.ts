@@ -28,3 +28,5 @@ export {
 export type { VerificationStats, VerifyResult } from './verificationService';
 export { loadSnapshot } from './snapshotService';
 export type { SnapshotData } from './snapshotService';
+export { formatCoordinates, reverseGeocode, searchPlaces } from './geocodeService';
+export type { PlaceSearchResult, ReverseGeocodeResult } from './geocodeService';

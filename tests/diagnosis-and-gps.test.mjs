@@ -12,10 +12,12 @@ import {
   HYDERABAD_MAX_DISTANCE_KM,
   findLocalityByWard,
   findNearestLocality,
+  formatAreaLabel,
   getLocalityByCoordinates,
   resolveWardForLocation,
 } from '../server/data/localities.mjs';
 import { runIngestion } from '../server/agents/ingestionAgent.mjs';
+import { reverseGeocode, searchPlaces } from '../server/geocode.mjs';
 import { runClassification } from '../server/agents/classificationAgent.mjs';
 import { classifyImage, NVIDIA_CHAT_MODEL, NVIDIA_VISION_MODEL } from '../server/nvidia.mjs';
 import { getDb } from '../server/db.mjs';
@@ -92,22 +94,61 @@ test('runIngestion supports coordinates-only submissions inside Hyderabad', () =
   assert.ok(result.zone);
 });
 
-test('runIngestion rejects coordinates outside Hyderabad even when default ward/locality are passed', () => {
+test('runIngestion accepts coordinates outside Hyderabad worldwide without faking a Hyderabad ward', () => {
+  const bengaluru = runIngestion({
+    textNote: 'Water leak test in Bengaluru',
+    lat: 12.9716,
+    lng: 77.5946,
+    ward: 8,
+    locality: 'Ameerpet',
+  });
+  assert.equal(bengaluru.ward, 0);
+  assert.equal(bengaluru.locality, '12.9716, 77.5946');
+  assert.equal(bengaluru.zone, null);
+  assert.equal(bengaluru.circle, null);
+  assert.equal(bengaluru.wardName, null);
+
+  const customName = runIngestion({
+    textNote: 'Broken sidewalk in London',
+    lat: 51.5074,
+    lng: -0.1278,
+    locality: 'Westminster, London',
+  });
+  assert.equal(customName.ward, 0);
+  assert.equal(customName.locality, 'Westminster, London');
+  assert.equal(customName.zone, null);
+  assert.equal(customName.circle, null);
+  assert.equal(customName.wardName, null);
+});
+
+test('formatAreaLabel never renders Ward 0 for non-GHMC areas', () => {
+  assert.equal(formatAreaLabel(0, 'Indiranagar, Bengaluru'), 'Indiranagar, Bengaluru');
+  assert.equal(formatAreaLabel(8, 'Ameerpet'), 'Ward 8 (Ameerpet)');
+});
+
+test('runIngestion rejects custom locality names without GPS coordinates', () => {
   assert.throws(
     () => runIngestion({
-      textNote: 'Water leak test',
-      lat: 12.9716,
-      lng: 77.5946,
-      ward: 8,
-      locality: 'Ameerpet',
+      textNote: 'Streetlight out',
+      locality: 'Shibuya, Tokyo',
     }),
-    (err) => {
-      assert.equal(err.status, 400);
-      assert.equal(err.code, 'OUTSIDE_HYDERABAD');
-      assert.match(err.message, /outside the Hyderabad/i);
-      return true;
-    },
+    (err) => err.status === 400,
   );
+});
+
+test('reverseGeocode and searchPlaces fall back cleanly on upstream failure', async () => {
+  const prevFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response('Unavailable', { status: 503 });
+  try {
+    const rev = await reverseGeocode(35.6595, 139.7004);
+    assert.equal(rev.source, 'coordinates');
+    assert.equal(rev.locality, '35.6595, 139.7004');
+
+    const hits = await searchPlaces('Shibuya Tokyo');
+    assert.deepEqual(hits, []);
+  } finally {
+    globalThis.fetch = prevFetch;
+  }
 });
 
 test('runIngestion treats null/empty coordinates as absent and allows manual locality selection', () => {

@@ -111,7 +111,7 @@ export const WardDashboard: React.FC<WardDashboardProps> = ({ complaints, userLo
         <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
           <div className="px-4 py-3 border-b border-gray-100 flex items-center gap-2">
             <MapPin size={18} className="text-brand-teal" />
-            <h3 className="font-semibold text-brand-navy">Hyderabad Hotspot Map</h3>
+            <h3 className="font-semibold text-brand-navy">Civic Hotspot Map</h3>
             <span className="text-xs text-gray-400 ml-auto">{openComplaints.length} open issues</span>
           </div>
           <div className="h-80">
