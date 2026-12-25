@@ -102,9 +102,11 @@ const LeadCard: React.FC<LeadCardProps> = ({ complaint, onStatusUpdate, onClaimR
       // officer should ever see verbatim (ROUND2.md §8, same class of fix
       // already applied to TrackMyReports.tsx's demo-data button in Task 4).
       setClaimError(
-        error instanceof VerificationApiError || error instanceof StatusUpdateError
-          ? error.message
-          : 'Unable to submit proof of resolution — check your connection and try again.'
+        error instanceof VerificationApiError && error.status === 404
+          ? 'This complaint is no longer on the server (the backend may have restarted). Refresh the page to reload current reports.'
+          : error instanceof VerificationApiError || error instanceof StatusUpdateError
+            ? error.message
+            : 'Unable to submit proof of resolution — check your connection and try again.'
       );
     } finally {
       setLoading(false);

@@ -342,7 +342,14 @@ app.post('/api/complaints/:id/verify', async (req, res) => {
       });
     }
 
-    const result = await runVerification(complaint, intake.imagePath, citizenProof.imagePath);
+    const rawDecision = req.body?.citizen_decision;
+    const citizenDecision = rawDecision === 'verified' || rawDecision === 'disputed' ? rawDecision : null;
+    const result = await runVerification(
+      complaint,
+      intake.imagePath,
+      citizenProof.imagePath,
+      { citizenDecision },
+    );
 
     updateVerification(req.params.id, {
       verificationStatus: result.verdict,
@@ -356,6 +363,7 @@ app.post('/api/complaints/:id/verify', async (req, res) => {
       verdict: result.verdict,
       confidence: result.confidence,
       reasoning: result.reasoning,
+      fallback: Boolean(result.fallback),
       newStatus: updated.status,
     });
   } catch (error) {

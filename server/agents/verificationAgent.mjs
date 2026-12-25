@@ -66,7 +66,12 @@ const FAILURE_RESULT = {
  * first — so its existing contract (return shape, DB writes) is identical to
  * before this refactor.
  */
-export async function adjudicateVerification(complaint, intakeImagePath, citizenProofImagePath) {
+export async function adjudicateVerification(
+  complaint,
+  intakeImagePath,
+  citizenProofImagePath,
+  { citizenDecision = null } = {},
+) {
   let result;
   try {
     // Keyed on complaint id + both evidence image paths (each evidence
@@ -80,7 +85,17 @@ export async function adjudicateVerification(complaint, intakeImagePath, citizen
     const cacheKey = hashKey(['verify-adjudicate', ADJUDICATE_PROMPT_VERSION, NVIDIA_VISION_MODEL, NVIDIA_CHAT_MODEL, complaint.id, intakeImagePath, citizenProofImagePath]);
     result = await withCache(cacheKey, () => callVerificationModel(complaint, intakeImagePath, citizenProofImagePath));
   } catch (error) {
-    console.warn('Verification model call failed (after retry) — returning inconclusive.', error.message);
+    console.warn('Verification model call failed (after retry):', error.message);
+    if (citizenDecision === 'verified' || citizenDecision === 'disputed') {
+      const actionLabel = citizenDecision === 'verified' ? 'Confirmed' : 'Disputed';
+      return {
+        verdict: citizenDecision,
+        confidence: 0,
+        reasoning: `${actionLabel} via citizen photo fallback — automated AI vision verification was unavailable.`,
+        sameLocationLikely: null,
+        fallback: true,
+      };
+    }
     result = { ...FAILURE_RESULT };
   }
 
@@ -96,8 +111,13 @@ export async function adjudicateVerification(complaint, intakeImagePath, citizen
  * requires `complaint` to be a real row in the `complaints` table (see
  * adjudicateVerification()'s doc comment above for why).
  */
-export async function runVerification(complaint, intakeImagePath, citizenProofImagePath) {
-  const result = await adjudicateVerification(complaint, intakeImagePath, citizenProofImagePath);
+export async function runVerification(
+  complaint,
+  intakeImagePath,
+  citizenProofImagePath,
+  options = {},
+) {
+  const result = await adjudicateVerification(complaint, intakeImagePath, citizenProofImagePath, options);
 
   insertAgentTrace({
     id: generateId('TRC'),

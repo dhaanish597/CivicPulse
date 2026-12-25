@@ -323,12 +323,12 @@ const VerifyResolutionCard: React.FC<VerifyResolutionCardProps> = ({ reportId, d
   // is currently no field to send that framing to the backend, so nothing is
   // silently invented here — see task-3-report.md "Concerns" for why this
   // is flagged rather than assumed.
-  const handleVerify = async () => {
+  const handleVerify = async (citizenDecision: 'verified' | 'disputed') => {
     if (!citizenProofUrl || verifying) return;
     setVerifying(true);
     setVerifyError('');
     try {
-      const result = await verifyResolution(reportId);
+      const result = await verifyResolution(reportId, citizenDecision);
 
       if (result.verdict === 'verified') {
         // POST .../verify persists the verdict but does not itself close the
@@ -427,7 +427,7 @@ const VerifyResolutionCard: React.FC<VerifyResolutionCardProps> = ({ reportId, d
       <div className="flex gap-3">
         <button
           type="button"
-          onClick={() => handleVerify()}
+          onClick={() => handleVerify('verified')}
           disabled={!citizenProofUrl || verifying}
           className={`flex-1 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 ${
             !citizenProofUrl || verifying
@@ -439,7 +439,7 @@ const VerifyResolutionCard: React.FC<VerifyResolutionCardProps> = ({ reportId, d
         </button>
         <button
           type="button"
-          onClick={() => handleVerify()}
+          onClick={() => handleVerify('disputed')}
           disabled={!citizenProofUrl || verifying}
           className={`flex-1 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center justify-center gap-2 ${
             !citizenProofUrl || verifying

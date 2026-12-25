@@ -20,6 +20,7 @@ import { runIngestion } from '../server/agents/ingestionAgent.mjs';
 import { reverseGeocode, searchPlaces } from '../server/geocode.mjs';
 import { runClassification } from '../server/agents/classificationAgent.mjs';
 import { classifyImage, NVIDIA_CHAT_MODEL, NVIDIA_VISION_MODEL } from '../server/nvidia.mjs';
+import { adjudicateVerification } from '../server/agents/verificationAgent.mjs';
 import { getDb } from '../server/db.mjs';
 
 test('loadWardReference loads all 200 real Greater Chennai Corporation wards across 15 zones', () => {
@@ -355,6 +356,44 @@ test('runClassification transparently falls back to text-only AI when vision ret
   } finally {
     process.env.NVIDIA_API_KEY = prevKey;
     globalThis.fetch = prevFetch;
+    console.warn = prevWarn;
+  }
+});
+
+test('adjudicateVerification honors citizen photo fallback when AI vision fails', async () => {
+  getDb();
+  const prevWarn = console.warn;
+  console.warn = () => {};
+  const complaint = { id: `CMP-VER-TEST-${Date.now()}`, category: 'Pothole / Road Damage', description: 'Test' };
+
+  try {
+    // Non-existent image paths force callVerificationModel() to throw cleanly without network.
+    const confirmed = await adjudicateVerification(
+      complaint,
+      '/uploads/nonexistent-intake.png',
+      '/uploads/nonexistent-proof.png',
+      { citizenDecision: 'verified' },
+    );
+    assert.equal(confirmed.verdict, 'verified');
+    assert.equal(confirmed.fallback, true);
+    assert.match(confirmed.reasoning, /citizen photo fallback/i);
+
+    const disputed = await adjudicateVerification(
+      complaint,
+      '/uploads/nonexistent-intake.png',
+      '/uploads/nonexistent-proof.png',
+      { citizenDecision: 'disputed' },
+    );
+    assert.equal(disputed.verdict, 'disputed');
+    assert.equal(disputed.fallback, true);
+
+    const legacy = await adjudicateVerification(
+      complaint,
+      '/uploads/nonexistent-intake.png',
+      '/uploads/nonexistent-proof.png',
+    );
+    assert.equal(legacy.verdict, 'inconclusive');
+  } finally {
     console.warn = prevWarn;
   }
 });

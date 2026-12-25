@@ -24,6 +24,7 @@ export interface VerifyResult {
   verdict: VerificationVerdict;
   confidence: number;
   reasoning: string;
+  fallback?: boolean;
   newStatus: string;
 }
 
@@ -75,9 +76,20 @@ export async function uploadEvidence(complaintId: string, file: File, kind: Evid
   return record;
 }
 
-/** POST /api/complaints/:id/verify — no body. 400s if citizen_proof (or intake) evidence is missing; see VerificationApiError. */
-export async function verifyResolution(complaintId: string): Promise<VerifyResult> {
-  const response = await fetch(`${API_BASE}/api/complaints/${complaintId}/verify`, { method: 'POST' });
+/** POST /api/complaints/:id/verify — optionally sends `citizen_decision` so a citizen's uploaded photo can confirm/dispute honestly when AI vision is unavailable. */
+export async function verifyResolution(
+  complaintId: string,
+  citizenDecision?: 'verified' | 'disputed',
+): Promise<VerifyResult> {
+  const init: RequestInit = citizenDecision
+    ? {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ citizen_decision: citizenDecision }),
+      }
+    : { method: 'POST' };
+
+  const response = await fetch(`${API_BASE}/api/complaints/${complaintId}/verify`, init);
 
   if (!response.ok) {
     throw new VerificationApiError(await readError(response), response.status);
