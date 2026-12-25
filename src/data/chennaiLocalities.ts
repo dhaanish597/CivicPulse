@@ -1,31 +1,28 @@
 import fallbackLocalitiesData from './fallbackLocalities.json';
 
-export interface HyderabadLocality {
+export interface ChennaiLocality {
   ward: number;
   locality: string;
   lat: number;
   lng: number;
 }
 
-// Approximate Hyderabad locality centroids for demo mapping, not surveyed boundaries.
-// This 20-entry demo list is defined once, in src/data/fallbackLocalities.json, and
-// shared with the backend fallback loader at server/data/localities.mjs so the two
-// runtimes never hand-maintain separate copies of the same data (see Orientation
-// Finding #6 in the Round 2 task brief). It powers the simplified citizen-facing
-// locality pickers (Near Me, Local Map, Route Advisor) — it is intentionally
-// separate from the real GHMC zone/circle/ward hierarchy loaded from
-// server/data/ghmc_wards.json, which powers Ward Officer / City Admin scoping.
-export const hyderabadLocalities: HyderabadLocality[] = fallbackLocalitiesData;
+// Verified Greater Chennai locality centroids (sourced from OpenStreetMap
+// Nominatim). Shared with the backend at server/data/localities.mjs so both
+// runtimes stay in sync. Powers the quick-select presets and map overlay;
+// authoritative 200-ward / 15-zone GCC boundaries live in
+// server/data/chennai_wards.json (DataMeet Municipal Spatial Data).
+export const chennaiLocalities: ChennaiLocality[] = fallbackLocalitiesData;
 
-// Keep in sync with HYDERABAD_MAX_DISTANCE_KM in server/data/localities.mjs.
-export const HYDERABAD_MAX_DISTANCE_KM = 25;
+// Keep in sync with CHENNAI_MAX_DISTANCE_KM in server/data/localities.mjs.
+export const CHENNAI_MAX_DISTANCE_KM = 25;
 
-export function getLocalityByWard(ward: number): HyderabadLocality {
-  return hyderabadLocalities.find((item) => item.ward === ward) ?? hyderabadLocalities[7];
+export function getLocalityByWard(ward: number): ChennaiLocality {
+  return chennaiLocalities.find((item) => item.ward === ward) ?? chennaiLocalities[7];
 }
 
 export interface ResolvedLocalityMatch {
-  locality: HyderabadLocality;
+  locality: ChennaiLocality;
   distanceKm: number;
 }
 
@@ -45,16 +42,16 @@ function haversineKm(a: { lat: number; lng: number }, b: { lat: number; lng: num
 export function resolveLocalityByCoordinates(
   lat: number,
   lng: number,
-  maxDistanceKm: number = HYDERABAD_MAX_DISTANCE_KM,
+  maxDistanceKm: number = CHENNAI_MAX_DISTANCE_KM,
 ): ResolvedLocalityMatch | null {
   if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
     return null;
   }
 
-  let nearest: HyderabadLocality | null = null;
+  let nearest: ChennaiLocality | null = null;
   let nearestDistanceKm = Infinity;
 
-  for (const item of hyderabadLocalities) {
+  for (const item of chennaiLocalities) {
     const distanceKm = haversineKm({ lat, lng }, { lat: item.lat, lng: item.lng });
     if (distanceKm < nearestDistanceKm) {
       nearestDistanceKm = distanceKm;

@@ -16,23 +16,22 @@ export const categories = [
 
 export const sources = ['Citizen App', 'Telegram', 'Call Center'];
 
-// Approximate Hyderabad locality centroids for demo mapping, not surveyed boundaries.
-// This 20-entry demo list lives in one place, src/data/fallbackLocalities.json, and is
-// shared with the frontend (src/data/hyderabadLocalities.ts) so the two runtimes never
-// hand-maintain separate copies (see Orientation Finding #6 in the Round 2 task brief).
-// It backs the legacy `ward`/`locality` columns and the citizen-facing locality pickers.
-// It is deliberately NOT the real GHMC administrative hierarchy — see loadWardReference()
-// below for that.
+// Approximate Chennai locality centroids for demo presets, backed by OpenStreetMap
+// Nominatim lookups. This 20-entry list lives in one place,
+// src/data/fallbackLocalities.json, and is shared with the frontend
+// (src/data/chennaiLocalities.ts) so both runtimes stay in sync.
+// The authoritative 200-ward Greater Chennai Corporation (GCC) hierarchy is
+// loaded separately from server/data/chennai_wards.json (polygon centroids from
+// datameet/Municipal_Spatial_Data).
 const fallbackLocalitiesPath = path.join(__dirname, '../../src/data/fallbackLocalities.json');
 export const localities = JSON.parse(fs.readFileSync(fallbackLocalitiesPath, 'utf-8'));
 
-// Maximum distance (km) from the nearest Hyderabad locality/GHMC ward centroid
-// for GPS coordinates to be treated as inside the Hyderabad / GHMC service area.
-// All 20 fallback localities are within 16.7 km of central Hyderabad, all 149
-// GHMC wards are within 26.1 km (max gap to nearest fallback locality: 10.5 km
-// at Patancheruvu), and nearby out-of-city areas (e.g. Warangal at ~126 km)
-// are far beyond this threshold.
-export const HYDERABAD_MAX_DISTANCE_KM = 25;
+// Maximum distance (km) from the nearest Chennai preset/GCC ward centroid for
+// GPS coordinates to be treated as inside the Chennai / GCC service area.
+// All 200 GCC wards lie within 24.6 km of central Chennai (13.0827, 80.2707).
+// Coordinates outside this radius are still accepted worldwide as ward = 0
+// with geocoded area names instead of being falsely assigned to a GCC ward.
+export const CHENNAI_MAX_DISTANCE_KM = 25;
 
 export function getLocalityByWard(ward) {
   return localities.find((item) => item.ward === Number(ward)) ?? localities[7];
@@ -58,7 +57,7 @@ function isValidCoordinatePair(lat, lng) {
     && lng <= 180;
 }
 
-export function findNearestLocality(lat, lng, maxDistanceKm = HYDERABAD_MAX_DISTANCE_KM) {
+export function findNearestLocality(lat, lng, maxDistanceKm = CHENNAI_MAX_DISTANCE_KM) {
   const originLat = Number(lat);
   const originLng = Number(lng);
   if (!isValidCoordinatePair(originLat, originLng)) return null;
@@ -86,7 +85,7 @@ export function findNearestLocality(lat, lng, maxDistanceKm = HYDERABAD_MAX_DIST
   };
 }
 
-export function getLocalityByCoordinates(lat, lng, maxDistanceKm = HYDERABAD_MAX_DISTANCE_KM) {
+export function getLocalityByCoordinates(lat, lng, maxDistanceKm = CHENNAI_MAX_DISTANCE_KM) {
   const match = findNearestLocality(lat, lng, maxDistanceKm);
   if (!match || !match.withinServiceArea) return null;
   return match.locality;
@@ -97,40 +96,37 @@ export function formatAreaLabel(ward, locality) {
   return Number(ward) > 0 ? `Ward ${ward} (${area})` : area;
 }
 
-// --- Real GHMC zone / circle / ward reference (Round 2, Orientation Finding #1/#2) ---
+// --- Real Greater Chennai Corporation (GCC) zone / ward reference ---
 //
-// server/data/ghmc_wards.json is authoritative when present: it was generated from a
-// real GHMC spreadsheet the user supplied, plus separately-researched approximate
-// circle-level coordinates. It reflects a real but older (2007-era) 5-zone/18-circle
-// administrative structure, not the 6-zone structure named in ROUND2.md's prose — that
-// mismatch is a known, deliberate decision (see README). Never synthesize ward names to
-// fill gaps in either path below.
-const ghmcWardsPath = path.join(__dirname, 'ghmc_wards.json');
+// server/data/chennai_wards.json contains all 200 GCC wards across 15 zones,
+// with exact area-weighted polygon centroids computed from DataMeet's open
+// Municipal Spatial Data (Chennai/Wards.geojson, WGS84 / EPSG:4326).
+const chennaiWardsPath = path.join(__dirname, 'chennai_wards.json');
 
 let wardReferenceCache = null;
 
 /**
  * Loads the ward reference data once and caches it for the process lifetime.
- * Returns { wards, source } where source is 'ghmc_wards.json' when the real GHMC
- * file is present and parses, or 'fallback-20-locality' otherwise.
+ * Returns { wards, source } where source is 'chennai_wards.json' when the real
+ * GCC file is present and parses, or 'fallback-20-locality' otherwise.
  */
 export function loadWardReference() {
   if (wardReferenceCache) return wardReferenceCache;
 
-  if (fs.existsSync(ghmcWardsPath)) {
+  if (fs.existsSync(chennaiWardsPath)) {
     try {
-      const raw = JSON.parse(fs.readFileSync(ghmcWardsPath, 'utf-8'));
+      const raw = JSON.parse(fs.readFileSync(chennaiWardsPath, 'utf-8'));
       if (Array.isArray(raw) && raw.length > 0) {
-        wardReferenceCache = { wards: raw, source: 'ghmc_wards.json' };
+        wardReferenceCache = { wards: raw, source: 'chennai_wards.json' };
         return wardReferenceCache;
       }
     } catch (error) {
-      console.warn(`[ward-reference] server/data/ghmc_wards.json failed to parse (${error.message}) — falling back to 20-locality demo table. Ward-level data will not reflect real GHMC administrative boundaries.`);
+      console.warn(`[ward-reference] server/data/chennai_wards.json failed to parse (${error.message}) — falling back to 20-locality demo table. Ward-level data will not reflect real GCC administrative boundaries.`);
     }
   }
 
   if (!wardReferenceCache) {
-    console.warn('[ward-reference] server/data/ghmc_wards.json not found — falling back to 20-locality demo table. Ward-level data will not reflect real GHMC administrative boundaries.');
+    console.warn('[ward-reference] server/data/chennai_wards.json not found — falling back to 20-locality demo table. Ward-level data will not reflect real GCC administrative boundaries.');
     wardReferenceCache = {
       wards: localities.map((item) => ({
         ward_no: item.ward,
@@ -148,13 +144,13 @@ export function loadWardReference() {
 }
 
 /**
- * Upserts the loaded ward reference into the `ghmc_wards` SQLite table by ward_no.
- * No-op in fallback mode: the fallback list is not real GHMC ward data and must not
- * be persisted into the table that represents it.
+ * Syncs the loaded GCC ward reference into the `ghmc_wards` SQLite table
+ * (table name retained for schema compatibility). Clears stale rows from any
+ * prior city reference before upserting so no Hyderabad entries linger.
  */
 export function populateWardReferenceTable(database) {
   const { wards, source } = loadWardReference();
-  if (source !== 'ghmc_wards.json') return;
+  if (source !== 'chennai_wards.json') return;
 
   const upsert = database.prepare(`
     INSERT INTO ghmc_wards (ward_no, ward_name, circle, zone, lat, lng)
@@ -167,7 +163,8 @@ export function populateWardReferenceTable(database) {
       lng = excluded.lng
   `);
 
-  const insertMany = database.transaction((rows) => {
+  const replaceAll = database.transaction((rows) => {
+    database.prepare('DELETE FROM ghmc_wards').run();
     for (const row of rows) {
       upsert.run({
         ward_no: row.ward_no,
@@ -180,26 +177,19 @@ export function populateWardReferenceTable(database) {
     }
   });
 
-  insertMany(wards);
+  replaceAll(wards);
 }
 
 /**
- * Resolves the real GHMC zone/circle/ward_name for a given (lat, lng) by finding the
- * nearest entry in the loaded ward reference data (haversine distance, reused from
- * server/analytics.mjs — same helper server/agents/dedupAgent.mjs uses for duplicate
- * distance checks).
- *
- * Only produces a real answer when the active ward reference source is the real
- * ghmc_wards.json file. When running against the fallback 20-locality table (no real
- * ward/circle boundaries loaded), there is nothing to geographically ground a circle
- * assignment in, so this deliberately returns nulls rather than fabricating one — the
- * old 20-locality system's `ward` numbering (1-20) has no relationship to real GHMC
- * ward numbers (1-150ish) and must not be presented as if it did.
+ * Resolves the real GCC zone/circle/ward_name for a given (lat, lng) by finding
+ * the nearest polygon centroid in chennai_wards.json within CHENNAI_MAX_DISTANCE_KM.
+ * Returns nulls for coordinates outside Chennai so non-Chennai areas are never
+ * falsely assigned to a GCC ward.
  */
-export function resolveWardForLocation(lat, lng, maxDistanceKm = HYDERABAD_MAX_DISTANCE_KM) {
+export function resolveWardForLocation(lat, lng, maxDistanceKm = CHENNAI_MAX_DISTANCE_KM) {
   const { wards, source } = loadWardReference();
 
-  if (source !== 'ghmc_wards.json') {
+  if (source !== 'chennai_wards.json') {
     return { circle: null, zone: null, ward_name: null };
   }
 

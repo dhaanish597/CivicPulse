@@ -82,8 +82,8 @@ export const toolDeclarations = [
     parameters: {
       type: 'object',
       properties: {
-        origin: { type: 'string', description: 'Origin locality name (e.g. Gachibowli) or "my_location"' },
-        destination: { type: 'string', description: 'Destination locality name (e.g. Secunderabad)' },
+        origin: { type: 'string', description: 'Origin locality name (e.g. Anna Nagar) or "my_location"' },
+        destination: { type: 'string', description: 'Destination locality name (e.g. Adyar)' },
       },
       required: ['origin', 'destination'],
     },
@@ -101,11 +101,11 @@ export const toolDeclarations = [
   },
   {
     name: 'get_disputed_closures',
-    description: 'Get complaints whose officer-claimed resolution was disputed by AI verification (proof photos did not hold up), optionally scoped to a GHMC circle.',
+    description: 'Get complaints whose officer-claimed resolution was disputed by AI verification (proof photos did not hold up), optionally scoped to a GCC zone/circle.',
     parameters: {
       type: 'object',
       properties: {
-        circle: { type: 'string', description: 'Optional GHMC circle name to scope results.' },
+        circle: { type: 'string', description: 'Optional GCC zone/circle name (e.g. Adyar, Anna Nagar, Teynampet) to scope results.' },
         limit: { type: 'number', description: 'Maximum results to return. Default 10.' },
       },
     },

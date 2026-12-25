@@ -1,5 +1,5 @@
 import { Complaint, Category, Source } from '../types';
-import { getLocalityByWard, hyderabadLocalities } from './hyderabadLocalities';
+import { getLocalityByWard, chennaiLocalities } from './chennaiLocalities';
 
 const categories: Category[] = [
   'Garbage Overflow',
@@ -28,7 +28,7 @@ function randomSeverity(): 1 | 2 | 3 | 4 | 5 {
 }
 
 function randomWard(): number {
-  return Math.floor(Math.random() * hyderabadLocalities.length) + 1;
+  return Math.floor(Math.random() * chennaiLocalities.length) + 1;
 }
 
 function randomCategory(): Category {

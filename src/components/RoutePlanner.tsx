@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Map, MapPin, Navigation, AlertTriangle, Loader2, Search } from 'lucide-react';
-import { hyderabadLocalities } from '../data/hyderabadLocalities';
+import { chennaiLocalities } from '../data/chennaiLocalities';
 import { PlaceSearchResult, searchPlaces } from '../services';
 import { Complaint } from '../types';
 import { MapView } from './MapView';
@@ -51,7 +51,7 @@ export const RoutePlanner: React.FC = () => {
   };
 
   const handlePreset = (which: 'origin' | 'dest', localityName: string) => {
-    const found = hyderabadLocalities.find((l) => l.locality === localityName);
+    const found = chennaiLocalities.find((l) => l.locality === localityName);
     if (!found) return;
     const pt = { label: found.locality, lat: found.lat, lng: found.lng };
     if (which === 'origin') {
@@ -168,11 +168,11 @@ export const RoutePlanner: React.FC = () => {
               )}
               <select
                 className="w-full p-2 border border-gray-200 rounded-lg text-xs text-gray-600 focus:ring-[#0E5C56] focus:border-brand-teal outline-none"
-                value={originPoint && hyderabadLocalities.some((l) => l.locality === originPoint.label) ? originPoint.label : ''}
+                value={originPoint && chennaiLocalities.some((l) => l.locality === originPoint.label) ? originPoint.label : ''}
                 onChange={(e) => handlePreset('origin', e.target.value)}
               >
-                <option value="">Or quick preset (Hyderabad)...</option>
-                {hyderabadLocalities.map((l) => (
+                <option value="">Or quick preset (Chennai)...</option>
+                {chennaiLocalities.map((l) => (
                   <option key={l.ward} value={l.locality}>{l.locality}</option>
                 ))}
               </select>
@@ -225,11 +225,11 @@ export const RoutePlanner: React.FC = () => {
               )}
               <select
                 className="w-full p-2 border border-gray-200 rounded-lg text-xs text-gray-600 focus:ring-[#0E5C56] focus:border-brand-teal outline-none"
-                value={destPoint && hyderabadLocalities.some((l) => l.locality === destPoint.label) ? destPoint.label : ''}
+                value={destPoint && chennaiLocalities.some((l) => l.locality === destPoint.label) ? destPoint.label : ''}
                 onChange={(e) => handlePreset('dest', e.target.value)}
               >
-                <option value="">Or quick preset (Hyderabad)...</option>
-                {hyderabadLocalities.map((l) => (
+                <option value="">Or quick preset (Chennai)...</option>
+                {chennaiLocalities.map((l) => (
                   <option key={l.ward} value={l.locality}>{l.locality}</option>
                 ))}
               </select>

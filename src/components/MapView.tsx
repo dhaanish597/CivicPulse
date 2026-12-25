@@ -3,7 +3,7 @@ import L from 'leaflet';
 import { Circle, MapContainer, Marker, Popup, TileLayer, Polyline, useMap } from 'react-leaflet';
 import { Complaint } from '../types';
 import { categoryColors } from '../data/categoryColors';
-import { hyderabadLocalities } from '../data/hyderabadLocalities';
+import { chennaiLocalities } from '../data/chennaiLocalities';
 
 interface MapViewProps {
   complaints: Complaint[];
@@ -16,21 +16,21 @@ interface MapViewProps {
   radiusKm?: number;
 }
 
-const HYDERABAD_CENTER: [number, number] = [17.385, 78.4867];
+const CHENNAI_CENTER: [number, number] = [13.0827, 80.2707];
 const OSM_ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
 export function MapView(props: MapViewProps) {
   const { complaints, height = '360px', zoom = 11, scopedWard } = props;
   const openComplaints = complaints.filter((complaint) => !complaint.resolved);
-  const maxWardCount = Math.max(1, ...hyderabadLocalities.map((locality) => countRecentWardComplaints(complaints, locality.ward)));
+  const maxWardCount = Math.max(1, ...chennaiLocalities.map((locality) => countRecentWardComplaints(complaints, locality.ward)));
   const center = props.centerLocation 
     ? props.centerLocation 
     : scopedWard
-      ? hyderabadLocalities.find((locality) => locality.ward === scopedWard)
+      ? chennaiLocalities.find((locality) => locality.ward === scopedWard)
       : null;
 
   const defaultZoom = props.radiusKm ? 14 : zoom;
-  const targetCenter: [number, number] = center ? [center.lat, center.lng] : HYDERABAD_CENTER;
+  const targetCenter: [number, number] = center ? [center.lat, center.lng] : CHENNAI_CENTER;
   const targetZoom = scopedWard ? Math.max(defaultZoom, 13) : defaultZoom;
 
   return (
@@ -66,7 +66,7 @@ export function MapView(props: MapViewProps) {
         />
       )}
 
-      {hyderabadLocalities
+      {chennaiLocalities
         .filter((locality) => !scopedWard || locality.ward === scopedWard)
         .map((locality) => {
           const count = countRecentWardComplaints(complaints, locality.ward);

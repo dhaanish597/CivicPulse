@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { LocateFixed, Loader2, Search } from 'lucide-react';
 import { Complaint, UserLocation } from '../types';
-import { hyderabadLocalities, resolveLocalityByCoordinates } from '../data/hyderabadLocalities';
+import { chennaiLocalities, resolveLocalityByCoordinates } from '../data/chennaiLocalities';
 import { fetchNearbyIssues, PlaceSearchResult, reverseGeocode, searchPlaces } from '../services';
 import { MapView } from './MapView';
 
@@ -110,7 +110,7 @@ export const LocalIssuesMap: React.FC<LocalIssuesMapProps> = ({ userLocation, on
 
   const handleManualLocality = (wardValue: string) => {
     const ward = Number(wardValue);
-    const locality = hyderabadLocalities.find((item) => item.ward === ward);
+    const locality = chennaiLocalities.find((item) => item.ward === ward);
     if (!locality) return;
 
     const location: UserLocation = {
@@ -150,8 +150,8 @@ export const LocalIssuesMap: React.FC<LocalIssuesMapProps> = ({ userLocation, on
               value={userLocation?.source === 'manual' && userLocation.ward ? userLocation.ward : ''}
               className="px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-teal"
             >
-              <option value="" disabled>Quick presets (Hyderabad)</option>
-              {hyderabadLocalities.map((locality) => (
+              <option value="" disabled>Quick presets (Chennai)</option>
+              {chennaiLocalities.map((locality) => (
                 <option key={locality.ward} value={locality.ward}>
                   {locality.locality}
                 </option>

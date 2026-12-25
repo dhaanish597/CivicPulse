@@ -251,7 +251,7 @@ function AppShell() {
                   fix note in CityAdmin.tsx. This "20" is the legacy demo
                   map's locality count, not a GHMC figure; relabelled to say
                   so instead of removing context entirely. */}
-              <span>Demo map localities: 20</span>
+              <span>Chennai presets: 20 (200 GCC wards)</span>
               <span>Categories: 6</span>
               <span>Sources: 3</span>
             </div>

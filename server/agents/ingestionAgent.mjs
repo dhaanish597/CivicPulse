@@ -25,13 +25,9 @@ export function runIngestion(input) {
   const locality = resolveLocality(input, providedCoords);
   const coords = resolveCoordinates(providedCoords, locality);
   const source = sources.includes(input.source) ? input.source : 'Citizen App';
-  // Real GHMC circle/zone assignment is a separate, geographic lookup from the legacy
-  // ward/locality resolution above — see resolveWardForLocation() for why this can't be
-  // joined by ward number. Every new complaint gets a real, geographically-grounded
-  // zone/circle/ward_name here (or nulls when only the fallback demo table is loaded),
-  // so circle-scoped views (?circle=) see complaints reported through this pipeline,
-  // not just seeded historical rows.
-  const ghmcWard = resolveWardForLocation(coords.lat, coords.lng);
+  // Real GCC zone/ward assignment is a separate, geographic lookup from the preset
+  // locality resolution above (200 real Greater Chennai Corporation wards).
+  const gccWard = resolveWardForLocation(coords.lat, coords.lng);
 
   return {
     textNote,
@@ -40,9 +36,9 @@ export function runIngestion(input) {
     locality: locality.locality,
     lat: coords.lat,
     lng: coords.lng,
-    zone: ghmcWard.zone,
-    circle: ghmcWard.circle,
-    wardName: ghmcWard.ward_name,
+    zone: gccWard.zone,
+    circle: gccWard.circle,
+    wardName: gccWard.ward_name,
     source,
     description: textNote,
   };
@@ -78,9 +74,9 @@ function resolveLocality(input, providedCoords) {
     const byCoords = getLocalityByCoordinates(providedCoords.lat, providedCoords.lng);
     if (byCoords) return byCoords;
 
-    // Outside Hyderabad / GHMC: accept any valid coordinates worldwide instead
-    // of rejecting them or pretending they belong to a Hyderabad ward.
-    // Ward 0 denotes a general/non-GHMC area; stale Hyderabad preset names are
+    // Outside Chennai / GCC: accept any valid coordinates worldwide instead
+    // of rejecting them or pretending they belong to a Chennai ward.
+    // Ward 0 denotes a general/non-GCC area; stale Chennai preset names are
     // ignored in favor of the caller's real custom area name or coordinates.
     const rawLocality = typeof input.locality === 'string' ? input.locality.trim() : '';
     const isStalePreset = rawLocality ? Boolean(getLocalityByName(rawLocality)) : false;

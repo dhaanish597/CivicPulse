@@ -7,13 +7,13 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
 
-// Import backend modules under test.
 import {
-  HYDERABAD_MAX_DISTANCE_KM,
+  CHENNAI_MAX_DISTANCE_KM,
   findLocalityByWard,
   findNearestLocality,
   formatAreaLabel,
   getLocalityByCoordinates,
+  loadWardReference,
   resolveWardForLocation,
 } from '../server/data/localities.mjs';
 import { runIngestion } from '../server/agents/ingestionAgent.mjs';
@@ -22,85 +22,102 @@ import { runClassification } from '../server/agents/classificationAgent.mjs';
 import { classifyImage, NVIDIA_CHAT_MODEL, NVIDIA_VISION_MODEL } from '../server/nvidia.mjs';
 import { getDb } from '../server/db.mjs';
 
-test('getLocalityByCoordinates resolves real Hyderabad coordinates accurately', () => {
-  const gachibowli = getLocalityByCoordinates(17.4401, 78.3489);
-  assert.ok(gachibowli);
-  assert.equal(gachibowli.ward, 5);
-  assert.equal(gachibowli.locality, 'Gachibowli');
-
-  const charminar = getLocalityByCoordinates(17.3616, 78.4747);
-  assert.ok(charminar);
-  assert.equal(charminar.ward, 15);
-  assert.equal(charminar.locality, 'Charminar');
-
-  const shamshabad = findNearestLocality(17.2403, 78.4294);
-  assert.ok(shamshabad);
-  assert.equal(shamshabad.withinServiceArea, true);
-  assert.ok(shamshabad.distanceKm <= HYDERABAD_MAX_DISTANCE_KM);
+test('loadWardReference loads all 200 real Greater Chennai Corporation wards across 15 zones', () => {
+  const ref = loadWardReference();
+  assert.equal(ref.source, 'chennai_wards.json');
+  assert.equal(ref.wards.length, 200);
+  const zones = new Set(ref.wards.map((w) => w.circle));
+  assert.equal(zones.size, 15);
+  assert.ok(zones.has('Anna Nagar'));
+  assert.ok(zones.has('Adyar'));
+  assert.ok(zones.has('Thiruvottiyur'));
+  assert.ok(zones.has('Sholinganallur'));
+  for (const w of ref.wards) {
+    assert.ok(w.lat >= 12.8 && w.lat <= 13.3, `ward ${w.ward_no} lat out of Chennai bounds: ${w.lat}`);
+    assert.ok(w.lng >= 80.1 && w.lng <= 80.4, `ward ${w.ward_no} lng out of Chennai bounds: ${w.lng}`);
+  }
 });
 
-test('getLocalityByCoordinates and resolveWardForLocation reject coordinates outside Hyderabad', () => {
+test('getLocalityByCoordinates resolves real Chennai coordinates accurately', () => {
+  const annaNagar = getLocalityByCoordinates(13.0882, 80.2073);
+  assert.ok(annaNagar);
+  assert.equal(annaNagar.ward, 8);
+  assert.equal(annaNagar.locality, 'Anna Nagar');
+
+  const adyar = getLocalityByCoordinates(13.0064, 80.2578);
+  assert.ok(adyar);
+  assert.equal(adyar.ward, 18);
+  assert.equal(adyar.locality, 'Adyar');
+
+  const thiruvottiyur = findNearestLocality(13.2271, 80.3241);
+  assert.ok(thiruvottiyur);
+  assert.equal(thiruvottiyur.withinServiceArea, true);
+  assert.ok(thiruvottiyur.distanceKm <= CHENNAI_MAX_DISTANCE_KM);
+});
+
+test('getLocalityByCoordinates and resolveWardForLocation reject coordinates outside Chennai', () => {
   const outsideCases = [
+    ['Hyderabad', 17.385, 78.4867],
     ['Bengaluru', 12.9716, 77.5946],
-    ['Chennai', 13.0827, 80.2707],
     ['Delhi', 28.6139, 77.209],
-    ['Warangal', 17.9689, 79.5941],
     ['Null Island', 0, 0],
     ['San Francisco', 37.7749, -122.4194],
-    ['Invalid lat', 999, 78.4],
+    ['Invalid lat', 999, 80.2],
   ];
 
   for (const [label, lat, lng] of outsideCases) {
-    assert.equal(getLocalityByCoordinates(lat, lng), null, `${label} should not map to a locality`);
+    assert.equal(getLocalityByCoordinates(lat, lng), null, `${label} should not map to a Chennai locality`);
     assert.deepEqual(
       resolveWardForLocation(lat, lng),
       { circle: null, zone: null, ward_name: null },
-      `${label} should not map to a GHMC ward`,
+      `${label} should not map to a GCC ward`,
     );
   }
 });
 
-test('findLocalityByWard does not silently default unknown wards to Ameerpet', () => {
-  assert.equal(findLocalityByWard(8)?.locality, 'Ameerpet');
+test('findLocalityByWard does not silently default unknown wards to Anna Nagar', () => {
+  assert.equal(findLocalityByWard(8)?.locality, 'Anna Nagar');
   assert.equal(findLocalityByWard(999), null);
   assert.equal(findLocalityByWard('not-a-ward'), null);
 });
 
-test('runIngestion resolves GPS coordinates before stale locality/ward defaults', () => {
+test('runIngestion resolves Chennai GPS coordinates before stale locality/ward defaults', () => {
   const result = runIngestion({
-    textNote: 'Large pothole near IT corridor',
-    lat: 17.4401,
-    lng: 78.3489,
+    textNote: 'Large pothole near Adyar signal',
+    lat: 13.0064,
+    lng: 80.2578,
     ward: 8,
-    locality: 'Ameerpet',
+    locality: 'Anna Nagar',
   });
 
-  assert.equal(result.ward, 5);
-  assert.equal(result.locality, 'Gachibowli');
-  assert.equal(result.lat, 17.4401);
-  assert.equal(result.lng, 78.3489);
+  assert.equal(result.ward, 18);
+  assert.equal(result.locality, 'Adyar');
+  assert.equal(result.lat, 13.0064);
+  assert.equal(result.lng, 80.2578);
+  assert.equal(result.circle, 'Adyar');
+  assert.ok(result.zone.includes('Adyar'));
 });
 
-test('runIngestion supports coordinates-only submissions inside Hyderabad', () => {
+test('runIngestion supports coordinates-only submissions inside Chennai', () => {
   const result = runIngestion({
-    textNote: 'Broken streetlight near Charminar',
-    lat: 17.3616,
-    lng: 78.4747,
+    textNote: 'Broken streetlight near Sholinganallur',
+    lat: 12.8981,
+    lng: 80.2307,
   });
 
-  assert.equal(result.ward, 15);
-  assert.equal(result.locality, 'Charminar');
-  assert.ok(result.circle);
+  assert.equal(result.ward, 20);
+  assert.equal(result.locality, 'Sholinganallur');
+  assert.equal(result.circle, 'Sholinganallur');
   assert.ok(result.zone);
 });
 
-test('runIngestion accepts coordinates outside Hyderabad worldwide without faking a Hyderabad ward', () => {
+test('runIngestion accepts coordinates outside Chennai worldwide without faking a GCC ward', () => {
   const bengaluru = runIngestion({
     textNote: 'Water leak test in Bengaluru',
     lat: 12.9716,
     lng: 77.5946,
     ward: 8,
-    locality: 'Ameerpet',
+    locality: 'Anna Nagar',
   });
   assert.equal(bengaluru.ward, 0);
   assert.equal(bengaluru.locality, '12.9716, 77.5946');
@@ -108,22 +125,21 @@ test('runIngestion accepts coordinates outside Hyderabad worldwide without fakin
   assert.equal(bengaluru.circle, null);
   assert.equal(bengaluru.wardName, null);
 
-  const customName = runIngestion({
-    textNote: 'Broken sidewalk in London',
-    lat: 51.5074,
-    lng: -0.1278,
-    locality: 'Westminster, London',
+  const hyderabad = runIngestion({
+    textNote: 'Road damage in Hyderabad',
+    lat: 17.385,
+    lng: 78.4867,
+    locality: 'Charminar, Hyderabad',
   });
-  assert.equal(customName.ward, 0);
-  assert.equal(customName.locality, 'Westminster, London');
-  assert.equal(customName.zone, null);
-  assert.equal(customName.circle, null);
-  assert.equal(customName.wardName, null);
+  assert.equal(hyderabad.ward, 0);
+  assert.equal(hyderabad.locality, 'Charminar, Hyderabad');
+  assert.equal(hyderabad.zone, null);
+  assert.equal(hyderabad.circle, null);
 });
 
-test('formatAreaLabel never renders Ward 0 for non-GHMC areas', () => {
+test('formatAreaLabel never renders Ward 0 for non-GCC areas', () => {
   assert.equal(formatAreaLabel(0, 'Indiranagar, Bengaluru'), 'Indiranagar, Bengaluru');
-  assert.equal(formatAreaLabel(8, 'Ameerpet'), 'Ward 8 (Ameerpet)');
+  assert.equal(formatAreaLabel(8, 'Anna Nagar'), 'Ward 8 (Anna Nagar)');
 });
 
 test('runIngestion rejects custom locality names without GPS coordinates', () => {
@@ -151,22 +167,22 @@ test('reverseGeocode and searchPlaces fall back cleanly on upstream failure', as
   }
 });
 
-test('runIngestion treats null/empty coordinates as absent and allows manual locality selection', () => {
+test('runIngestion treats null/empty coordinates as absent and allows manual preset selection', () => {
   const manual = runIngestion({
     textNote: 'Garbage bin overflow',
     lat: null,
     lng: '',
-    locality: 'Banjara Hills',
+    locality: 'Mylapore',
   });
-  assert.equal(manual.ward, 7);
-  assert.equal(manual.locality, 'Banjara Hills');
-  assert.ok(Number.isFinite(manual.lat) && manual.lat > 17 && manual.lat < 18);
-  assert.ok(Number.isFinite(manual.lng) && manual.lng > 78 && manual.lng < 79);
+  assert.equal(manual.ward, 12);
+  assert.equal(manual.locality, 'Mylapore');
+  assert.ok(Number.isFinite(manual.lat) && manual.lat > 12.8 && manual.lat < 13.3);
+  assert.ok(Number.isFinite(manual.lng) && manual.lng > 80.1 && manual.lng < 80.4);
 });
 
 test('runIngestion rejects invalid coordinates and unknown wards', () => {
   assert.throws(
-    () => runIngestion({ textNote: 'Test', lat: 95, lng: 78.4 }),
+    () => runIngestion({ textNote: 'Test', lat: 95, lng: 80.2 }),
     (err) => err.status === 400,
   );
   assert.throws(
@@ -176,7 +192,6 @@ test('runIngestion rejects invalid coordinates and unknown wards', () => {
 });
 
 test('runClassification logs sanitized diagnostic info and keeps fallback honest on NVIDIA 410', async () => {
-  // Ensure SQLite cache table is initialized before withCache() runs.
   getDb();
 
   const prevKey = process.env.NVIDIA_API_KEY;

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Building2, ClipboardList, UserRound } from 'lucide-react';
 import { RoleSession, UserRole } from '../context/RoleContext';
-import { hyderabadLocalities } from '../data/hyderabadLocalities';
+import { chennaiLocalities } from '../data/chennaiLocalities';
 
 interface WardReferenceEntry {
   ward_no: number;
@@ -14,7 +14,7 @@ interface WardReferenceEntry {
 
 interface WardReferenceResponse {
   wards: WardReferenceEntry[];
-  source: 'ghmc_wards.json' | 'fallback-20-locality';
+  source: 'chennai_wards.json' | 'fallback-20-locality';
 }
 
 interface RoleSelectProps {
@@ -40,7 +40,7 @@ export const RoleSelect: React.FC<RoleSelectProps> = ({ onSelect }) => {
       .then((data: WardReferenceResponse | null) => {
         if (!isMounted || !data) return;
         setWardReference(data);
-        if (data.source === 'ghmc_wards.json') {
+        if (data.source === 'chennai_wards.json') {
           // Task 6 investigation note (was flagged in HUMAN_CHECKLIST as a
           // "cosmetic mismatch" — default circle isn't alphabetically first
           // like the <select> options below): deliberately left as-is rather
@@ -69,11 +69,11 @@ export const RoleSelect: React.FC<RoleSelectProps> = ({ onSelect }) => {
     };
   }, []);
 
-  const circles = wardReference?.source === 'ghmc_wards.json'
+  const circles = wardReference?.source === 'chennai_wards.json'
     ? [...new Set(wardReference.wards.map((w) => w.circle).filter((c): c is string => Boolean(c)))].sort()
     : [];
 
-  const selectedLocality = hyderabadLocalities.find((item) => item.ward === ward);
+  const selectedLocality = chennaiLocalities.find((item) => item.ward === ward);
   const canContinue = name.trim().length > 0;
 
   const handleContinue = () => {
@@ -159,7 +159,7 @@ export const RoleSelect: React.FC<RoleSelectProps> = ({ onSelect }) => {
                   </option>
                 ))}
               </select>
-              <p className="text-xs text-gray-400 mt-1">Real GHMC circle — the operational unit headed by a Deputy Commissioner.</p>
+              <p className="text-xs text-gray-400 mt-1">Real Greater Chennai Corporation (GCC) zone — 200 wards across 15 zones.</p>
             </div>
           )}
 
@@ -171,13 +171,13 @@ export const RoleSelect: React.FC<RoleSelectProps> = ({ onSelect }) => {
                 onChange={(event) => setWard(Number(event.target.value))}
                 className="mt-1 w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0E5C56]"
               >
-                {hyderabadLocalities.map((locality) => (
+                {chennaiLocalities.map((locality) => (
                   <option key={locality.ward} value={locality.ward}>
                     Ward {locality.ward} - {locality.locality}
                   </option>
                 ))}
               </select>
-              <p className="text-xs text-gray-400 mt-1">Real GHMC circle data unavailable — using demo ward list instead.</p>
+              <p className="text-xs text-gray-400 mt-1">Real GCC zone data unavailable — using preset locality list instead.</p>
             </div>
           )}
 

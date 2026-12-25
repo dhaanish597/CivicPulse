@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Upload, MapPin, CheckCircle, AlertCircle, FileText, Search, Loader2 } from 'lucide-react';
 import { AgentTrace, Complaint, UserLocation } from '../types';
-import { hyderabadLocalities, resolveLocalityByCoordinates } from '../data/hyderabadLocalities';
+import { chennaiLocalities, resolveLocalityByCoordinates } from '../data/chennaiLocalities';
 import {
   createComplaint,
   formatCoordinates,
@@ -42,7 +42,7 @@ export const ReportIssue: React.FC<ReportIssueProps> = ({ onSubmit, userLocation
 
     if (userLocation.source === 'manual' && userLocation.ward !== undefined && userLocation.locality) {
       if (userLocation.ward > 0) {
-        const matched = hyderabadLocalities.find((item) => item.ward === userLocation.ward);
+        const matched = chennaiLocalities.find((item) => item.ward === userLocation.ward);
         if (matched) {
           return { status: 'manual' as const, ward: matched.ward, locality: matched.locality, lat: matched.lat, lng: matched.lng };
         }
@@ -107,7 +107,7 @@ export const ReportIssue: React.FC<ReportIssueProps> = ({ onSubmit, userLocation
 
   const handleManualLocality = (wardValue: string) => {
     const ward = Number(wardValue);
-    const locality = hyderabadLocalities.find((item) => item.ward === ward);
+    const locality = chennaiLocalities.find((item) => item.ward === ward);
     if (!locality) return;
 
     onLocationChange({
@@ -410,15 +410,15 @@ export const ReportIssue: React.FC<ReportIssueProps> = ({ onSubmit, userLocation
             )}
 
             <select
-              aria-label="Quick locality presets (Hyderabad)"
+              aria-label="Quick locality presets (Chennai)"
               value={resolvedLocation.status === 'manual' || resolvedLocation.status === 'resolved_gps' ? resolvedLocation.ward : ''}
               onChange={(event) => handleManualLocality(event.target.value)}
               className="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#0E5C56]"
             >
               <option value="" disabled>
-                Or pick a quick preset (Hyderabad)
+                Or pick a quick preset (Chennai)
               </option>
-              {hyderabadLocalities.map((locality) => (
+              {chennaiLocalities.map((locality) => (
                 <option key={locality.ward} value={locality.ward}>
                   Ward {locality.ward} - {locality.locality}
                 </option>

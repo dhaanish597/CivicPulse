@@ -1,4 +1,4 @@
-import { categories, loadWardReference, localities, sources } from './data/localities.mjs';
+import { categories, findNearestLocality, loadWardReference, localities, sources } from './data/localities.mjs';
 import { countComplaints, getDb, insertComplaint } from './db.mjs';
 
 // ROUND2.md §1.1: ~600 new grievances/day in GHMC's Centralised Grievance
@@ -37,9 +37,9 @@ export function seedIfEmpty(database = getDb()) {
   const elapsedMs = Date.now() - startedAt;
 
   console.log(
-    `Seeded ${complaints.length} synthetic Hyderabad complaints into SQLite in ${elapsedMs}ms ` +
+    `Seeded ${complaints.length} synthetic Chennai complaints into SQLite in ${elapsedMs}ms ` +
     `(${SEED_DAYS} days at ${perDay}/day, ward-reference source: ${wardReference.source}` +
-    `${meta.hotspotCircle ? `, hotspot circle: ${meta.hotspotCircle}` : ''}).`
+    `${meta.hotspotCircle ? `, hotspot zone: ${meta.hotspotCircle}` : ''}).`
   );
 
   if (perDay !== REAL_COMPLAINTS_PER_DAY) {
@@ -71,9 +71,10 @@ export function generateSeedComplaints({ wardReference, days = SEED_DAYS, perDay
   const complaints = [];
 
   for (let i = 0; i < baselineCount; i += 1) {
+    const wardEntry = randomWardEntry(wards);
     complaints.push(createSyntheticComplaint({
-      wardEntry: randomWardEntry(wards),
-      legacyLocality: randomLegacyLocality(),
+      wardEntry,
+      legacyLocality: nearestPresetLocality(wardEntry),
       category: randomCategory(),
       maxDaysAgo: days,
       resolvedProbability: 0.7,
@@ -81,9 +82,10 @@ export function generateSeedComplaints({ wardReference, days = SEED_DAYS, perDay
   }
 
   for (let i = 0; i < hotspotCount; i += 1) {
+    const wardEntry = pickWardInCircle(wards, hotspotCircle);
     complaints.push(createSyntheticComplaint({
-      wardEntry: pickWardInCircle(wards, hotspotCircle),
-      legacyLocality: randomLegacyLocality(),
+      wardEntry,
+      legacyLocality: nearestPresetLocality(wardEntry),
       category: 'Garbage Overflow',
       maxDaysAgo: days,
       resolvedProbability: 0.55,
@@ -97,9 +99,17 @@ export function generateSeedComplaints({ wardReference, days = SEED_DAYS, perDay
 }
 
 function pickHotspotCircle(wards, source) {
-  if (source !== 'ghmc_wards.json') return null;
+  if (source !== 'chennai_wards.json') return null;
   const circles = [...new Set(wards.map((w) => w.circle).filter(Boolean))];
   return circles[0] ?? null;
+}
+
+function nearestPresetLocality(wardEntry) {
+  if (Number.isFinite(wardEntry?.lat) && Number.isFinite(wardEntry?.lng)) {
+    const match = findNearestLocality(wardEntry.lat, wardEntry.lng, Infinity);
+    if (match?.locality) return match.locality;
+  }
+  return randomLegacyLocality();
 }
 
 function pickWardInCircle(wards, circle) {
@@ -137,12 +147,13 @@ function createSyntheticComplaint({
     ? Math.max(1, Math.floor(Math.random() * Math.max(1, Math.min(daysAgo, 15))))
     : daysAgo + 1;
 
-  // Complaint markers and legacy ward/locality stay anchored to the pre-existing
-  // 20-locality demo geography (jittered) so map rendering in components outside
-  // this task's scope (MapView, NearMePanel, LocalIssuesMap, RoutePlanner, CityAdmin)
-  // is unaffected. zone/circle/ward_name are a separate, real-GHMC-sourced overlay
-  // used only by the new circle-scoped officer/admin endpoints. See task report.
-  const coords = jitterCoord(legacyLocality);
+  // Anchor each synthetic complaint to its real GCC ward polygon centroid
+  // (with small ~300-400m jitter) so markers sit inside their real Chennai
+  // ward and match the nearest preset locality, zone, and ward name.
+  const anchor = Number.isFinite(wardEntry?.lat) && Number.isFinite(wardEntry?.lng)
+    ? wardEntry
+    : legacyLocality;
+  const coords = jitterCoord(anchor);
   const severity = severityMin > 1
     ? Math.max(severityMin, Math.floor(Math.random() * (6 - severityMin)) + severityMin)
     : randomSeverity();
@@ -195,10 +206,10 @@ function randomDaysAgo(maxDays) {
   return Math.floor(Math.pow(Math.random(), 1.8) * maxDays);
 }
 
-function jitterCoord(locality) {
+function jitterCoord(anchor) {
   return {
-    lat: Number((locality.lat + (Math.random() - 0.5) * 0.01).toFixed(6)),
-    lng: Number((locality.lng + (Math.random() - 0.5) * 0.01).toFixed(6)),
+    lat: Number((anchor.lat + (Math.random() - 0.5) * 0.006).toFixed(6)),
+    lng: Number((anchor.lng + (Math.random() - 0.5) * 0.006).toFixed(6)),
   };
 }
 

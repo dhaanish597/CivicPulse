@@ -1,0 +1,2002 @@
+[
+  {
+    "ward_no": 1,
+    "ward_name": "Ward 1 (Thiruvottiyur)",
+    "zone_no": "I",
+    "circle": "Thiruvottiyur",
+    "zone": "Zone I - Thiruvottiyur",
+    "lat": 13.22713,
+    "lng": 80.32413,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 2,
+    "ward_name": "Ward 2 (Thiruvottiyur)",
+    "zone_no": "I",
+    "circle": "Thiruvottiyur",
+    "zone": "Zone I - Thiruvottiyur",
+    "lat": 13.21407,
+    "lng": 80.31755,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 3,
+    "ward_name": "Ward 3 (Thiruvottiyur)",
+    "zone_no": "I",
+    "circle": "Thiruvottiyur",
+    "zone": "Zone I - Thiruvottiyur",
+    "lat": 13.19828,
+    "lng": 80.31358,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 4,
+    "ward_name": "Ward 4 (Thiruvottiyur)",
+    "zone_no": "I",
+    "circle": "Thiruvottiyur",
+    "zone": "Zone I - Thiruvottiyur",
+    "lat": 13.18655,
+    "lng": 80.30448,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 5,
+    "ward_name": "Ward 5 (Thiruvottiyur)",
+    "zone_no": "I",
+    "circle": "Thiruvottiyur",
+    "zone": "Zone I - Thiruvottiyur",
+    "lat": 13.1776,
+    "lng": 80.31036,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 6,
+    "ward_name": "Ward 6 (Thiruvottiyur)",
+    "zone_no": "I",
+    "circle": "Thiruvottiyur",
+    "zone": "Zone I - Thiruvottiyur",
+    "lat": 13.17781,
+    "lng": 80.29531,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 7,
+    "ward_name": "Ward 7 (Thiruvottiyur)",
+    "zone_no": "I",
+    "circle": "Thiruvottiyur",
+    "zone": "Zone I - Thiruvottiyur",
+    "lat": 13.1565,
+    "lng": 80.2831,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 8,
+    "ward_name": "Ward 8 (Thiruvottiyur)",
+    "zone_no": "I",
+    "circle": "Thiruvottiyur",
+    "zone": "Zone I - Thiruvottiyur",
+    "lat": 13.16621,
+    "lng": 80.30704,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 9,
+    "ward_name": "Ward 9 (Thiruvottiyur)",
+    "zone_no": "I",
+    "circle": "Thiruvottiyur",
+    "zone": "Zone I - Thiruvottiyur",
+    "lat": 13.16249,
+    "lng": 80.30619,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 10,
+    "ward_name": "Ward 10 (Thiruvottiyur)",
+    "zone_no": "I",
+    "circle": "Thiruvottiyur",
+    "zone": "Zone I - Thiruvottiyur",
+    "lat": 13.1616,
+    "lng": 80.29971,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 11,
+    "ward_name": "Ward 11 (Thiruvottiyur)",
+    "zone_no": "I",
+    "circle": "Thiruvottiyur",
+    "zone": "Zone I - Thiruvottiyur",
+    "lat": 13.15542,
+    "lng": 80.30397,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 12,
+    "ward_name": "Ward 12 (Thiruvottiyur)",
+    "zone_no": "I",
+    "circle": "Thiruvottiyur",
+    "zone": "Zone I - Thiruvottiyur",
+    "lat": 13.15195,
+    "lng": 80.29685,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 13,
+    "ward_name": "Ward 13 (Thiruvottiyur)",
+    "zone_no": "I",
+    "circle": "Thiruvottiyur",
+    "zone": "Zone I - Thiruvottiyur",
+    "lat": 13.14763,
+    "lng": 80.29398,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 14,
+    "ward_name": "Ward 14 (Thiruvottiyur)",
+    "zone_no": "I",
+    "circle": "Thiruvottiyur",
+    "zone": "Zone I - Thiruvottiyur",
+    "lat": 13.1468,
+    "lng": 80.30188,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 15,
+    "ward_name": "Ward 15 (Manali)",
+    "zone_no": "II",
+    "circle": "Manali",
+    "zone": "Zone II - Manali",
+    "lat": 13.21217,
+    "lng": 80.28738,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 16,
+    "ward_name": "Ward 16 (Manali)",
+    "zone_no": "II",
+    "circle": "Manali",
+    "zone": "Zone II - Manali",
+    "lat": 13.19455,
+    "lng": 80.27761,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 17,
+    "ward_name": "Ward 17 (Manali)",
+    "zone_no": "II",
+    "circle": "Manali",
+    "zone": "Zone II - Manali",
+    "lat": 13.18509,
+    "lng": 80.23424,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 18,
+    "ward_name": "Ward 18 (Manali)",
+    "zone_no": "II",
+    "circle": "Manali",
+    "zone": "Zone II - Manali",
+    "lat": 13.17898,
+    "lng": 80.26713,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 19,
+    "ward_name": "Ward 19 (Manali)",
+    "zone_no": "II",
+    "circle": "Manali",
+    "zone": "Zone II - Manali",
+    "lat": 13.17283,
+    "lng": 80.24039,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 20,
+    "ward_name": "Ward 20 (Manali)",
+    "zone_no": "II",
+    "circle": "Manali",
+    "zone": "Zone II - Manali",
+    "lat": 13.16876,
+    "lng": 80.25452,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 21,
+    "ward_name": "Ward 21 (Manali)",
+    "zone_no": "II",
+    "circle": "Manali",
+    "zone": "Zone II - Manali",
+    "lat": 13.16488,
+    "lng": 80.27176,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 22,
+    "ward_name": "Ward 22 (Madhavaram)",
+    "zone_no": "III",
+    "circle": "Madhavaram",
+    "zone": "Zone III - Madhavaram",
+    "lat": 13.16886,
+    "lng": 80.20493,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 23,
+    "ward_name": "Ward 23 (Madhavaram)",
+    "zone_no": "III",
+    "circle": "Madhavaram",
+    "zone": "Zone III - Madhavaram",
+    "lat": 13.16,
+    "lng": 80.20809,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 24,
+    "ward_name": "Ward 24 (Madhavaram)",
+    "zone_no": "III",
+    "circle": "Madhavaram",
+    "zone": "Zone III - Madhavaram",
+    "lat": 13.14175,
+    "lng": 80.19121,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 25,
+    "ward_name": "Ward 25 (Madhavaram)",
+    "zone_no": "III",
+    "circle": "Madhavaram",
+    "zone": "Zone III - Madhavaram",
+    "lat": 13.14928,
+    "lng": 80.20629,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 26,
+    "ward_name": "Ward 26 (Madhavaram)",
+    "zone_no": "III",
+    "circle": "Madhavaram",
+    "zone": "Zone III - Madhavaram",
+    "lat": 13.14445,
+    "lng": 80.21767,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 27,
+    "ward_name": "Ward 27 (Madhavaram)",
+    "zone_no": "III",
+    "circle": "Madhavaram",
+    "zone": "Zone III - Madhavaram",
+    "lat": 13.15876,
+    "lng": 80.23515,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 28,
+    "ward_name": "Ward 28 (Madhavaram)",
+    "zone_no": "III",
+    "circle": "Madhavaram",
+    "zone": "Zone III - Madhavaram",
+    "lat": 13.15553,
+    "lng": 80.24928,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 29,
+    "ward_name": "Ward 29 (Madhavaram)",
+    "zone_no": "III",
+    "circle": "Madhavaram",
+    "zone": "Zone III - Madhavaram",
+    "lat": 13.15432,
+    "lng": 80.26215,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 30,
+    "ward_name": "Ward 30 (Madhavaram)",
+    "zone_no": "III",
+    "circle": "Madhavaram",
+    "zone": "Zone III - Madhavaram",
+    "lat": 13.14722,
+    "lng": 80.23455,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 31,
+    "ward_name": "Ward 31 (Madhavaram)",
+    "zone_no": "III",
+    "circle": "Madhavaram",
+    "zone": "Zone III - Madhavaram",
+    "lat": 13.1387,
+    "lng": 80.23457,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 32,
+    "ward_name": "Ward 32 (Madhavaram)",
+    "zone_no": "III",
+    "circle": "Madhavaram",
+    "zone": "Zone III - Madhavaram",
+    "lat": 13.13185,
+    "lng": 80.20699,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 33,
+    "ward_name": "Ward 33 (Madhavaram)",
+    "zone_no": "III",
+    "circle": "Madhavaram",
+    "zone": "Zone III - Madhavaram",
+    "lat": 13.13096,
+    "lng": 80.231,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 34,
+    "ward_name": "Ward 34 (Tondiarpet)",
+    "zone_no": "IV",
+    "circle": "Tondiarpet",
+    "zone": "Zone IV - Tondiarpet",
+    "lat": 13.14178,
+    "lng": 80.24976,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 35,
+    "ward_name": "Ward 35 (Tondiarpet)",
+    "zone_no": "IV",
+    "circle": "Tondiarpet",
+    "zone": "Zone IV - Tondiarpet",
+    "lat": 13.13179,
+    "lng": 80.24877,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 36,
+    "ward_name": "Ward 36 (Tondiarpet)",
+    "zone_no": "IV",
+    "circle": "Tondiarpet",
+    "zone": "Zone IV - Tondiarpet",
+    "lat": 13.12467,
+    "lng": 80.25444,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 37,
+    "ward_name": "Ward 37 (Tondiarpet)",
+    "zone_no": "IV",
+    "circle": "Tondiarpet",
+    "zone": "Zone IV - Tondiarpet",
+    "lat": 13.1323,
+    "lng": 80.26648,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 38,
+    "ward_name": "Ward 38 (Tondiarpet)",
+    "zone_no": "IV",
+    "circle": "Tondiarpet",
+    "zone": "Zone IV - Tondiarpet",
+    "lat": 13.13467,
+    "lng": 80.28171,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 39,
+    "ward_name": "Ward 39 (Tondiarpet)",
+    "zone_no": "IV",
+    "circle": "Tondiarpet",
+    "zone": "Zone IV - Tondiarpet",
+    "lat": 13.13943,
+    "lng": 80.29429,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 40,
+    "ward_name": "Ward 40 (Tondiarpet)",
+    "zone_no": "IV",
+    "circle": "Tondiarpet",
+    "zone": "Zone IV - Tondiarpet",
+    "lat": 13.13345,
+    "lng": 80.2892,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 41,
+    "ward_name": "Ward 41 (Tondiarpet)",
+    "zone_no": "IV",
+    "circle": "Tondiarpet",
+    "zone": "Zone IV - Tondiarpet",
+    "lat": 13.12475,
+    "lng": 80.2757,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 42,
+    "ward_name": "Ward 42 (Tondiarpet)",
+    "zone_no": "IV",
+    "circle": "Tondiarpet",
+    "zone": "Zone IV - Tondiarpet",
+    "lat": 13.12296,
+    "lng": 80.28508,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 43,
+    "ward_name": "Ward 43 (Tondiarpet)",
+    "zone_no": "IV",
+    "circle": "Tondiarpet",
+    "zone": "Zone IV - Tondiarpet",
+    "lat": 13.12626,
+    "lng": 80.29404,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 44,
+    "ward_name": "Ward 44 (Tondiarpet)",
+    "zone_no": "IV",
+    "circle": "Tondiarpet",
+    "zone": "Zone IV - Tondiarpet",
+    "lat": 13.11765,
+    "lng": 80.248,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 45,
+    "ward_name": "Ward 45 (Tondiarpet)",
+    "zone_no": "IV",
+    "circle": "Tondiarpet",
+    "zone": "Zone IV - Tondiarpet",
+    "lat": 13.11329,
+    "lng": 80.25808,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 46,
+    "ward_name": "Ward 46 (Tondiarpet)",
+    "zone_no": "IV",
+    "circle": "Tondiarpet",
+    "zone": "Zone IV - Tondiarpet",
+    "lat": 13.11476,
+    "lng": 80.2671,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 47,
+    "ward_name": "Ward 47 (Tondiarpet)",
+    "zone_no": "IV",
+    "circle": "Tondiarpet",
+    "zone": "Zone IV - Tondiarpet",
+    "lat": 13.1159,
+    "lng": 80.27479,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 48,
+    "ward_name": "Ward 48 (Tondiarpet)",
+    "zone_no": "IV",
+    "circle": "Tondiarpet",
+    "zone": "Zone IV - Tondiarpet",
+    "lat": 13.11503,
+    "lng": 80.28244,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 49,
+    "ward_name": "Ward 49 (Royapuram)",
+    "zone_no": "V",
+    "circle": "Royapuram",
+    "zone": "Zone V - Royapuram",
+    "lat": 13.11799,
+    "lng": 80.28968,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 50,
+    "ward_name": "Ward 50 (Royapuram)",
+    "zone_no": "V",
+    "circle": "Royapuram",
+    "zone": "Zone V - Royapuram",
+    "lat": 13.11345,
+    "lng": 80.29665,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 51,
+    "ward_name": "Ward 51 (Royapuram)",
+    "zone_no": "V",
+    "circle": "Royapuram",
+    "zone": "Zone V - Royapuram",
+    "lat": 13.11208,
+    "lng": 80.28554,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 52,
+    "ward_name": "Ward 52 (Royapuram)",
+    "zone_no": "V",
+    "circle": "Royapuram",
+    "zone": "Zone V - Royapuram",
+    "lat": 13.10677,
+    "lng": 80.28898,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 53,
+    "ward_name": "Ward 53 (Royapuram)",
+    "zone_no": "V",
+    "circle": "Royapuram",
+    "zone": "Zone V - Royapuram",
+    "lat": 13.10661,
+    "lng": 80.27529,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 54,
+    "ward_name": "Ward 54 (Royapuram)",
+    "zone_no": "V",
+    "circle": "Royapuram",
+    "zone": "Zone V - Royapuram",
+    "lat": 13.09932,
+    "lng": 80.27752,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 55,
+    "ward_name": "Ward 55 (Royapuram)",
+    "zone_no": "V",
+    "circle": "Royapuram",
+    "zone": "Zone V - Royapuram",
+    "lat": 13.09976,
+    "lng": 80.28253,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 56,
+    "ward_name": "Ward 56 (Royapuram)",
+    "zone_no": "V",
+    "circle": "Royapuram",
+    "zone": "Zone V - Royapuram",
+    "lat": 13.10045,
+    "lng": 80.28713,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 57,
+    "ward_name": "Ward 57 (Royapuram)",
+    "zone_no": "V",
+    "circle": "Royapuram",
+    "zone": "Zone V - Royapuram",
+    "lat": 13.09222,
+    "lng": 80.28007,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 58,
+    "ward_name": "Ward 58 (Royapuram)",
+    "zone_no": "V",
+    "circle": "Royapuram",
+    "zone": "Zone V - Royapuram",
+    "lat": 13.08502,
+    "lng": 80.26508,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 59,
+    "ward_name": "Ward 59 (Royapuram)",
+    "zone_no": "V",
+    "circle": "Royapuram",
+    "zone": "Zone V - Royapuram",
+    "lat": 13.07876,
+    "lng": 80.27703,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 60,
+    "ward_name": "Ward 60 (Royapuram)",
+    "zone_no": "V",
+    "circle": "Royapuram",
+    "zone": "Zone V - Royapuram",
+    "lat": 13.08468,
+    "lng": 80.29016,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 61,
+    "ward_name": "Ward 61 (Royapuram)",
+    "zone_no": "V",
+    "circle": "Royapuram",
+    "zone": "Zone V - Royapuram",
+    "lat": 13.07225,
+    "lng": 80.25883,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 62,
+    "ward_name": "Ward 62 (Royapuram)",
+    "zone_no": "V",
+    "circle": "Royapuram",
+    "zone": "Zone V - Royapuram",
+    "lat": 13.0746,
+    "lng": 80.27014,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 63,
+    "ward_name": "Ward 63 (Royapuram)",
+    "zone_no": "V",
+    "circle": "Royapuram",
+    "zone": "Zone V - Royapuram",
+    "lat": 13.06554,
+    "lng": 80.2669,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 64,
+    "ward_name": "Ward 64 (Thiru-Vi-Ka-Nagar)",
+    "zone_no": "VI",
+    "circle": "Thiru-Vi-Ka-Nagar",
+    "zone": "Zone VI - Thiru-Vi-Ka-Nagar",
+    "lat": 13.12372,
+    "lng": 80.21642,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 65,
+    "ward_name": "Ward 65 (Thiru-Vi-Ka-Nagar)",
+    "zone_no": "VI",
+    "circle": "Thiru-Vi-Ka-Nagar",
+    "zone": "Zone VI - Thiru-Vi-Ka-Nagar",
+    "lat": 13.11851,
+    "lng": 80.20968,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 66,
+    "ward_name": "Ward 66 (Thiru-Vi-Ka-Nagar)",
+    "zone_no": "VI",
+    "circle": "Thiru-Vi-Ka-Nagar",
+    "zone": "Zone VI - Thiru-Vi-Ka-Nagar",
+    "lat": 13.11828,
+    "lng": 80.22717,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 67,
+    "ward_name": "Ward 67 (Thiru-Vi-Ka-Nagar)",
+    "zone_no": "VI",
+    "circle": "Thiru-Vi-Ka-Nagar",
+    "zone": "Zone VI - Thiru-Vi-Ka-Nagar",
+    "lat": 13.11101,
+    "lng": 80.22799,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 68,
+    "ward_name": "Ward 68 (Thiru-Vi-Ka-Nagar)",
+    "zone_no": "VI",
+    "circle": "Thiru-Vi-Ka-Nagar",
+    "zone": "Zone VI - Thiru-Vi-Ka-Nagar",
+    "lat": 13.11851,
+    "lng": 80.23631,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 69,
+    "ward_name": "Ward 69 (Thiru-Vi-Ka-Nagar)",
+    "zone_no": "VI",
+    "circle": "Thiru-Vi-Ka-Nagar",
+    "zone": "Zone VI - Thiru-Vi-Ka-Nagar",
+    "lat": 13.11068,
+    "lng": 80.2409,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 70,
+    "ward_name": "Ward 70 (Thiru-Vi-Ka-Nagar)",
+    "zone_no": "VI",
+    "circle": "Thiru-Vi-Ka-Nagar",
+    "zone": "Zone VI - Thiru-Vi-Ka-Nagar",
+    "lat": 13.10857,
+    "lng": 80.25172,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 71,
+    "ward_name": "Ward 71 (Thiru-Vi-Ka-Nagar)",
+    "zone_no": "VI",
+    "circle": "Thiru-Vi-Ka-Nagar",
+    "zone": "Zone VI - Thiru-Vi-Ka-Nagar",
+    "lat": 13.10206,
+    "lng": 80.2466,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 72,
+    "ward_name": "Ward 72 (Thiru-Vi-Ka-Nagar)",
+    "zone_no": "VI",
+    "circle": "Thiru-Vi-Ka-Nagar",
+    "zone": "Zone VI - Thiru-Vi-Ka-Nagar",
+    "lat": 13.10377,
+    "lng": 80.26661,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 73,
+    "ward_name": "Ward 73 (Thiru-Vi-Ka-Nagar)",
+    "zone_no": "VI",
+    "circle": "Thiru-Vi-Ka-Nagar",
+    "zone": "Zone VI - Thiru-Vi-Ka-Nagar",
+    "lat": 13.10076,
+    "lng": 80.25793,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 74,
+    "ward_name": "Ward 74 (Thiru-Vi-Ka-Nagar)",
+    "zone_no": "VI",
+    "circle": "Thiru-Vi-Ka-Nagar",
+    "zone": "Zone VI - Thiru-Vi-Ka-Nagar",
+    "lat": 13.09271,
+    "lng": 80.24538,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 75,
+    "ward_name": "Ward 75 (Thiru-Vi-Ka-Nagar)",
+    "zone_no": "VI",
+    "circle": "Thiru-Vi-Ka-Nagar",
+    "zone": "Zone VI - Thiru-Vi-Ka-Nagar",
+    "lat": 13.09426,
+    "lng": 80.25211,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 76,
+    "ward_name": "Ward 76 (Thiru-Vi-Ka-Nagar)",
+    "zone_no": "VI",
+    "circle": "Thiru-Vi-Ka-Nagar",
+    "zone": "Zone VI - Thiru-Vi-Ka-Nagar",
+    "lat": 13.09597,
+    "lng": 80.25874,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 77,
+    "ward_name": "Ward 77 (Thiru-Vi-Ka-Nagar)",
+    "zone_no": "VI",
+    "circle": "Thiru-Vi-Ka-Nagar",
+    "zone": "Zone VI - Thiru-Vi-Ka-Nagar",
+    "lat": 13.09544,
+    "lng": 80.26751,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 78,
+    "ward_name": "Ward 78 (Thiru-Vi-Ka-Nagar)",
+    "zone_no": "VI",
+    "circle": "Thiru-Vi-Ka-Nagar",
+    "zone": "Zone VI - Thiru-Vi-Ka-Nagar",
+    "lat": 13.0915,
+    "lng": 80.26068,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 79,
+    "ward_name": "Ward 79 (Ambattur)",
+    "zone_no": "VII",
+    "circle": "Ambattur",
+    "zone": "Zone VII - Ambattur",
+    "lat": 13.13314,
+    "lng": 80.15219,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 80,
+    "ward_name": "Ward 80 (Ambattur)",
+    "zone_no": "VII",
+    "circle": "Ambattur",
+    "zone": "Zone VII - Ambattur",
+    "lat": 13.12969,
+    "lng": 80.15969,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 81,
+    "ward_name": "Ward 81 (Ambattur)",
+    "zone_no": "VII",
+    "circle": "Ambattur",
+    "zone": "Zone VII - Ambattur",
+    "lat": 13.11914,
+    "lng": 80.15101,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 82,
+    "ward_name": "Ward 82 (Ambattur)",
+    "zone_no": "VII",
+    "circle": "Ambattur",
+    "zone": "Zone VII - Ambattur",
+    "lat": 13.12674,
+    "lng": 80.17046,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 83,
+    "ward_name": "Ward 83 (Ambattur)",
+    "zone_no": "VII",
+    "circle": "Ambattur",
+    "zone": "Zone VII - Ambattur",
+    "lat": 13.12119,
+    "lng": 80.18871,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 84,
+    "ward_name": "Ward 84 (Ambattur)",
+    "zone_no": "VII",
+    "circle": "Ambattur",
+    "zone": "Zone VII - Ambattur",
+    "lat": 13.10684,
+    "lng": 80.17837,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 85,
+    "ward_name": "Ward 85 (Ambattur)",
+    "zone_no": "VII",
+    "circle": "Ambattur",
+    "zone": "Zone VII - Ambattur",
+    "lat": 13.10677,
+    "lng": 80.15331,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 86,
+    "ward_name": "Ward 86 (Ambattur)",
+    "zone_no": "VII",
+    "circle": "Ambattur",
+    "zone": "Zone VII - Ambattur",
+    "lat": 13.0935,
+    "lng": 80.16049,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 87,
+    "ward_name": "Ward 87 (Ambattur)",
+    "zone_no": "VII",
+    "circle": "Ambattur",
+    "zone": "Zone VII - Ambattur",
+    "lat": 13.09515,
+    "lng": 80.18312,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 88,
+    "ward_name": "Ward 88 (Ambattur)",
+    "zone_no": "VII",
+    "circle": "Ambattur",
+    "zone": "Zone VII - Ambattur",
+    "lat": 13.09716,
+    "lng": 80.19055,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 89,
+    "ward_name": "Ward 89 (Ambattur)",
+    "zone_no": "VII",
+    "circle": "Ambattur",
+    "zone": "Zone VII - Ambattur",
+    "lat": 13.08999,
+    "lng": 80.1848,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 90,
+    "ward_name": "Ward 90 (Ambattur)",
+    "zone_no": "VII",
+    "circle": "Ambattur",
+    "zone": "Zone VII - Ambattur",
+    "lat": 13.0853,
+    "lng": 80.19411,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 91,
+    "ward_name": "Ward 91 (Ambattur)",
+    "zone_no": "VII",
+    "circle": "Ambattur",
+    "zone": "Zone VII - Ambattur",
+    "lat": 13.08256,
+    "lng": 80.17134,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 92,
+    "ward_name": "Ward 92 (Ambattur)",
+    "zone_no": "VII",
+    "circle": "Ambattur",
+    "zone": "Zone VII - Ambattur",
+    "lat": 13.08278,
+    "lng": 80.17946,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 93,
+    "ward_name": "Ward 93 (Ambattur)",
+    "zone_no": "VII",
+    "circle": "Ambattur",
+    "zone": "Zone VII - Ambattur",
+    "lat": 13.07852,
+    "lng": 80.18772,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 94,
+    "ward_name": "Ward 94 (Anna Nagar)",
+    "zone_no": "VIII",
+    "circle": "Anna Nagar",
+    "zone": "Zone VIII - Anna Nagar",
+    "lat": 13.10933,
+    "lng": 80.2027,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 95,
+    "ward_name": "Ward 95 (Anna Nagar)",
+    "zone_no": "VIII",
+    "circle": "Anna Nagar",
+    "zone": "Zone VIII - Anna Nagar",
+    "lat": 13.10059,
+    "lng": 80.20542,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 96,
+    "ward_name": "Ward 96 (Anna Nagar)",
+    "zone_no": "VIII",
+    "circle": "Anna Nagar",
+    "zone": "Zone VIII - Anna Nagar",
+    "lat": 13.10281,
+    "lng": 80.22634,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 97,
+    "ward_name": "Ward 97 (Anna Nagar)",
+    "zone_no": "VIII",
+    "circle": "Anna Nagar",
+    "zone": "Zone VIII - Anna Nagar",
+    "lat": 13.09482,
+    "lng": 80.22831,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 98,
+    "ward_name": "Ward 98 (Anna Nagar)",
+    "zone_no": "VIII",
+    "circle": "Anna Nagar",
+    "zone": "Zone VIII - Anna Nagar",
+    "lat": 13.09099,
+    "lng": 80.23725,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 99,
+    "ward_name": "Ward 99 (Anna Nagar)",
+    "zone_no": "VIII",
+    "circle": "Anna Nagar",
+    "zone": "Zone VIII - Anna Nagar",
+    "lat": 13.0875,
+    "lng": 80.20322,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 100,
+    "ward_name": "Ward 100 (Anna Nagar)",
+    "zone_no": "VIII",
+    "circle": "Anna Nagar",
+    "zone": "Zone VIII - Anna Nagar",
+    "lat": 13.08724,
+    "lng": 80.21118,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 101,
+    "ward_name": "Ward 101 (Anna Nagar)",
+    "zone_no": "VIII",
+    "circle": "Anna Nagar",
+    "zone": "Zone VIII - Anna Nagar",
+    "lat": 13.08603,
+    "lng": 80.2205,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 102,
+    "ward_name": "Ward 102 (Anna Nagar)",
+    "zone_no": "VIII",
+    "circle": "Anna Nagar",
+    "zone": "Zone VIII - Anna Nagar",
+    "lat": 13.08315,
+    "lng": 80.22767,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 103,
+    "ward_name": "Ward 103 (Anna Nagar)",
+    "zone_no": "VIII",
+    "circle": "Anna Nagar",
+    "zone": "Zone VIII - Anna Nagar",
+    "lat": 13.08143,
+    "lng": 80.24029,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 104,
+    "ward_name": "Ward 104 (Anna Nagar)",
+    "zone_no": "VIII",
+    "circle": "Anna Nagar",
+    "zone": "Zone VIII - Anna Nagar",
+    "lat": 13.08228,
+    "lng": 80.25035,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 105,
+    "ward_name": "Ward 105 (Anna Nagar)",
+    "zone_no": "VIII",
+    "circle": "Anna Nagar",
+    "zone": "Zone VIII - Anna Nagar",
+    "lat": 13.06998,
+    "lng": 80.21094,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 106,
+    "ward_name": "Ward 106 (Anna Nagar)",
+    "zone_no": "VIII",
+    "circle": "Anna Nagar",
+    "zone": "Zone VIII - Anna Nagar",
+    "lat": 13.07116,
+    "lng": 80.22264,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 107,
+    "ward_name": "Ward 107 (Anna Nagar)",
+    "zone_no": "VIII",
+    "circle": "Anna Nagar",
+    "zone": "Zone VIII - Anna Nagar",
+    "lat": 13.07256,
+    "lng": 80.23951,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 108,
+    "ward_name": "Ward 108 (Anna Nagar)",
+    "zone_no": "VIII",
+    "circle": "Anna Nagar",
+    "zone": "Zone VIII - Anna Nagar",
+    "lat": 13.0634,
+    "lng": 80.21755,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 109,
+    "ward_name": "Ward 109 (Teynampet)",
+    "zone_no": "IX",
+    "circle": "Teynampet",
+    "zone": "Zone IX - Teynampet",
+    "lat": 13.06328,
+    "lng": 80.22682,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 110,
+    "ward_name": "Ward 110 (Teynampet)",
+    "zone_no": "IX",
+    "circle": "Teynampet",
+    "zone": "Zone IX - Teynampet",
+    "lat": 13.0614,
+    "lng": 80.23738,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 111,
+    "ward_name": "Ward 111 (Teynampet)",
+    "zone_no": "IX",
+    "circle": "Teynampet",
+    "zone": "Zone IX - Teynampet",
+    "lat": 13.06092,
+    "lng": 80.2531,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 112,
+    "ward_name": "Ward 112 (Teynampet)",
+    "zone_no": "IX",
+    "circle": "Teynampet",
+    "zone": "Zone IX - Teynampet",
+    "lat": 13.05695,
+    "lng": 80.22479,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 113,
+    "ward_name": "Ward 113 (Teynampet)",
+    "zone_no": "IX",
+    "circle": "Teynampet",
+    "zone": "Zone IX - Teynampet",
+    "lat": 13.05443,
+    "lng": 80.24328,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 114,
+    "ward_name": "Ward 114 (Teynampet)",
+    "zone_no": "IX",
+    "circle": "Teynampet",
+    "zone": "Zone IX - Teynampet",
+    "lat": 13.06251,
+    "lng": 80.28005,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 115,
+    "ward_name": "Ward 115 (Teynampet)",
+    "zone_no": "IX",
+    "circle": "Teynampet",
+    "zone": "Zone IX - Teynampet",
+    "lat": 13.05601,
+    "lng": 80.26693,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 116,
+    "ward_name": "Ward 116 (Teynampet)",
+    "zone_no": "IX",
+    "circle": "Teynampet",
+    "zone": "Zone IX - Teynampet",
+    "lat": 13.0548,
+    "lng": 80.27792,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 117,
+    "ward_name": "Ward 117 (Teynampet)",
+    "zone_no": "IX",
+    "circle": "Teynampet",
+    "zone": "Zone IX - Teynampet",
+    "lat": 13.0441,
+    "lng": 80.24125,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 118,
+    "ward_name": "Ward 118 (Teynampet)",
+    "zone_no": "IX",
+    "circle": "Teynampet",
+    "zone": "Zone IX - Teynampet",
+    "lat": 13.0458,
+    "lng": 80.25474,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 119,
+    "ward_name": "Ward 119 (Teynampet)",
+    "zone_no": "IX",
+    "circle": "Teynampet",
+    "zone": "Zone IX - Teynampet",
+    "lat": 13.04697,
+    "lng": 80.26483,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 120,
+    "ward_name": "Ward 120 (Teynampet)",
+    "zone_no": "IX",
+    "circle": "Teynampet",
+    "zone": "Zone IX - Teynampet",
+    "lat": 13.0495,
+    "lng": 80.27574,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 121,
+    "ward_name": "Ward 121 (Teynampet)",
+    "zone_no": "IX",
+    "circle": "Teynampet",
+    "zone": "Zone IX - Teynampet",
+    "lat": 13.04394,
+    "lng": 80.27155,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 122,
+    "ward_name": "Ward 122 (Teynampet)",
+    "zone_no": "IX",
+    "circle": "Teynampet",
+    "zone": "Zone IX - Teynampet",
+    "lat": 13.02898,
+    "lng": 80.24707,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 123,
+    "ward_name": "Ward 123 (Teynampet)",
+    "zone_no": "IX",
+    "circle": "Teynampet",
+    "zone": "Zone IX - Teynampet",
+    "lat": 13.03322,
+    "lng": 80.25719,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 124,
+    "ward_name": "Ward 124 (Teynampet)",
+    "zone_no": "IX",
+    "circle": "Teynampet",
+    "zone": "Zone IX - Teynampet",
+    "lat": 13.03437,
+    "lng": 80.26902,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 125,
+    "ward_name": "Ward 125 (Teynampet)",
+    "zone_no": "IX",
+    "circle": "Teynampet",
+    "zone": "Zone IX - Teynampet",
+    "lat": 13.0361,
+    "lng": 80.27632,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 126,
+    "ward_name": "Ward 126 (Teynampet)",
+    "zone_no": "IX",
+    "circle": "Teynampet",
+    "zone": "Zone IX - Teynampet",
+    "lat": 13.02665,
+    "lng": 80.26972,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 127,
+    "ward_name": "Ward 127 (Kodambakkam)",
+    "zone_no": "X",
+    "circle": "Kodambakkam",
+    "zone": "Zone X - Kodambakkam",
+    "lat": 13.06699,
+    "lng": 80.1989,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 128,
+    "ward_name": "Ward 128 (Kodambakkam)",
+    "zone_no": "X",
+    "circle": "Kodambakkam",
+    "zone": "Zone X - Kodambakkam",
+    "lat": 13.04704,
+    "lng": 80.19151,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 129,
+    "ward_name": "Ward 129 (Kodambakkam)",
+    "zone_no": "X",
+    "circle": "Kodambakkam",
+    "zone": "Zone X - Kodambakkam",
+    "lat": 13.05352,
+    "lng": 80.20356,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 130,
+    "ward_name": "Ward 130 (Kodambakkam)",
+    "zone_no": "X",
+    "circle": "Kodambakkam",
+    "zone": "Zone X - Kodambakkam",
+    "lat": 13.05337,
+    "lng": 80.21255,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 131,
+    "ward_name": "Ward 131 (Kodambakkam)",
+    "zone_no": "X",
+    "circle": "Kodambakkam",
+    "zone": "Zone X - Kodambakkam",
+    "lat": 13.04154,
+    "lng": 80.2036,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 132,
+    "ward_name": "Ward 132 (Kodambakkam)",
+    "zone_no": "X",
+    "circle": "Kodambakkam",
+    "zone": "Zone X - Kodambakkam",
+    "lat": 13.03874,
+    "lng": 80.21278,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 133,
+    "ward_name": "Ward 133 (Kodambakkam)",
+    "zone_no": "X",
+    "circle": "Kodambakkam",
+    "zone": "Zone X - Kodambakkam",
+    "lat": 13.04271,
+    "lng": 80.21824,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 134,
+    "ward_name": "Ward 134 (Kodambakkam)",
+    "zone_no": "X",
+    "circle": "Kodambakkam",
+    "zone": "Zone X - Kodambakkam",
+    "lat": 13.04955,
+    "lng": 80.2253,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 135,
+    "ward_name": "Ward 135 (Kodambakkam)",
+    "zone_no": "X",
+    "circle": "Kodambakkam",
+    "zone": "Zone X - Kodambakkam",
+    "lat": 13.03971,
+    "lng": 80.22389,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 136,
+    "ward_name": "Ward 136 (Kodambakkam)",
+    "zone_no": "X",
+    "circle": "Kodambakkam",
+    "zone": "Zone X - Kodambakkam",
+    "lat": 13.04093,
+    "lng": 80.23487,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 137,
+    "ward_name": "Ward 137 (Kodambakkam)",
+    "zone_no": "X",
+    "circle": "Kodambakkam",
+    "zone": "Zone X - Kodambakkam",
+    "lat": 13.03593,
+    "lng": 80.19483,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 138,
+    "ward_name": "Ward 138 (Kodambakkam)",
+    "zone_no": "X",
+    "circle": "Kodambakkam",
+    "zone": "Zone X - Kodambakkam",
+    "lat": 13.03184,
+    "lng": 80.20407,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 139,
+    "ward_name": "Ward 139 (Kodambakkam)",
+    "zone_no": "X",
+    "circle": "Kodambakkam",
+    "zone": "Zone X - Kodambakkam",
+    "lat": 13.02709,
+    "lng": 80.21389,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 140,
+    "ward_name": "Ward 140 (Kodambakkam)",
+    "zone_no": "X",
+    "circle": "Kodambakkam",
+    "zone": "Zone X - Kodambakkam",
+    "lat": 13.03041,
+    "lng": 80.22222,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 141,
+    "ward_name": "Ward 141 (Kodambakkam)",
+    "zone_no": "X",
+    "circle": "Kodambakkam",
+    "zone": "Zone X - Kodambakkam",
+    "lat": 13.03188,
+    "lng": 80.23194,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 142,
+    "ward_name": "Ward 142 (Kodambakkam)",
+    "zone_no": "X",
+    "circle": "Kodambakkam",
+    "zone": "Zone X - Kodambakkam",
+    "lat": 13.02182,
+    "lng": 80.22049,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 143,
+    "ward_name": "Ward 143 (Valasaravakkam)",
+    "zone_no": "XI",
+    "circle": "Valasaravakkam",
+    "zone": "Zone XI - Valasaravakkam",
+    "lat": 13.07429,
+    "lng": 80.16795,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 144,
+    "ward_name": "Ward 144 (Valasaravakkam)",
+    "zone_no": "XI",
+    "circle": "Valasaravakkam",
+    "zone": "Zone XI - Valasaravakkam",
+    "lat": 13.06497,
+    "lng": 80.17621,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 145,
+    "ward_name": "Ward 145 (Valasaravakkam)",
+    "zone_no": "XI",
+    "circle": "Valasaravakkam",
+    "zone": "Zone XI - Valasaravakkam",
+    "lat": 13.06596,
+    "lng": 80.18579,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 146,
+    "ward_name": "Ward 146 (Valasaravakkam)",
+    "zone_no": "XI",
+    "circle": "Valasaravakkam",
+    "zone": "Zone XI - Valasaravakkam",
+    "lat": 13.05319,
+    "lng": 80.16391,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 147,
+    "ward_name": "Ward 147 (Valasaravakkam)",
+    "zone_no": "XI",
+    "circle": "Valasaravakkam",
+    "zone": "Zone XI - Valasaravakkam",
+    "lat": 13.05258,
+    "lng": 80.16992,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 148,
+    "ward_name": "Ward 148 (Valasaravakkam)",
+    "zone_no": "XI",
+    "circle": "Valasaravakkam",
+    "zone": "Zone XI - Valasaravakkam",
+    "lat": 13.05619,
+    "lng": 80.18279,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 149,
+    "ward_name": "Ward 149 (Valasaravakkam)",
+    "zone_no": "XI",
+    "circle": "Valasaravakkam",
+    "zone": "Zone XI - Valasaravakkam",
+    "lat": 13.04703,
+    "lng": 80.17866,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 150,
+    "ward_name": "Ward 150 (Valasaravakkam)",
+    "zone_no": "XI",
+    "circle": "Valasaravakkam",
+    "zone": "Zone XI - Valasaravakkam",
+    "lat": 13.03795,
+    "lng": 80.15295,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 151,
+    "ward_name": "Ward 151 (Valasaravakkam)",
+    "zone_no": "XI",
+    "circle": "Valasaravakkam",
+    "zone": "Zone XI - Valasaravakkam",
+    "lat": 13.03312,
+    "lng": 80.16672,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 152,
+    "ward_name": "Ward 152 (Valasaravakkam)",
+    "zone_no": "XI",
+    "circle": "Valasaravakkam",
+    "zone": "Zone XI - Valasaravakkam",
+    "lat": 13.03985,
+    "lng": 80.17946,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 153,
+    "ward_name": "Ward 153 (Valasaravakkam)",
+    "zone_no": "XI",
+    "circle": "Valasaravakkam",
+    "zone": "Zone XI - Valasaravakkam",
+    "lat": 13.02902,
+    "lng": 80.15602,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 154,
+    "ward_name": "Ward 154 (Valasaravakkam)",
+    "zone_no": "XI",
+    "circle": "Valasaravakkam",
+    "zone": "Zone XI - Valasaravakkam",
+    "lat": 13.02925,
+    "lng": 80.17596,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 155,
+    "ward_name": "Ward 155 (Valasaravakkam)",
+    "zone_no": "XI",
+    "circle": "Valasaravakkam",
+    "zone": "Zone XI - Valasaravakkam",
+    "lat": 13.0309,
+    "lng": 80.1842,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 156,
+    "ward_name": "Ward 156 (Alandur)",
+    "zone_no": "XII",
+    "circle": "Alandur",
+    "zone": "Zone XII - Alandur",
+    "lat": 13.02012,
+    "lng": 80.16094,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 157,
+    "ward_name": "Ward 157 (Alandur)",
+    "zone_no": "XII",
+    "circle": "Alandur",
+    "zone": "Zone XII - Alandur",
+    "lat": 13.01193,
+    "lng": 80.17416,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 158,
+    "ward_name": "Ward 158 (Alandur)",
+    "zone_no": "XII",
+    "circle": "Alandur",
+    "zone": "Zone XII - Alandur",
+    "lat": 13.01529,
+    "lng": 80.18843,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 159,
+    "ward_name": "Ward 159 (Alandur)",
+    "zone_no": "XII",
+    "circle": "Alandur",
+    "zone": "Zone XII - Alandur",
+    "lat": 12.9925,
+    "lng": 80.1699,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 160,
+    "ward_name": "Ward 160 (Alandur)",
+    "zone_no": "XII",
+    "circle": "Alandur",
+    "zone": "Zone XII - Alandur",
+    "lat": 13.00434,
+    "lng": 80.20659,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 161,
+    "ward_name": "Ward 161 (Alandur)",
+    "zone_no": "XII",
+    "circle": "Alandur",
+    "zone": "Zone XII - Alandur",
+    "lat": 12.99637,
+    "lng": 80.20281,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 162,
+    "ward_name": "Ward 162 (Alandur)",
+    "zone_no": "XII",
+    "circle": "Alandur",
+    "zone": "Zone XII - Alandur",
+    "lat": 12.99167,
+    "lng": 80.19231,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 163,
+    "ward_name": "Ward 163 (Alandur)",
+    "zone_no": "XII",
+    "circle": "Alandur",
+    "zone": "Zone XII - Alandur",
+    "lat": 12.99041,
+    "lng": 80.20126,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 164,
+    "ward_name": "Ward 164 (Alandur)",
+    "zone_no": "XII",
+    "circle": "Alandur",
+    "zone": "Zone XII - Alandur",
+    "lat": 12.98542,
+    "lng": 80.18767,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 165,
+    "ward_name": "Ward 165 (Alandur)",
+    "zone_no": "XII",
+    "circle": "Alandur",
+    "zone": "Zone XII - Alandur",
+    "lat": 12.98271,
+    "lng": 80.20009,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 166,
+    "ward_name": "Ward 166 (Alandur)",
+    "zone_no": "XII",
+    "circle": "Alandur",
+    "zone": "Zone XII - Alandur",
+    "lat": 12.97833,
+    "lng": 80.17958,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 167,
+    "ward_name": "Ward 167 (Alandur)",
+    "zone_no": "XII",
+    "circle": "Alandur",
+    "zone": "Zone XII - Alandur",
+    "lat": 12.97647,
+    "lng": 80.186,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 168,
+    "ward_name": "Ward 168 (Perungudi)",
+    "zone_no": "XIV",
+    "circle": "Perungudi",
+    "zone": "Zone XIV - Perungudi",
+    "lat": 12.97783,
+    "lng": 80.19478,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 169,
+    "ward_name": "Ward 169 (Perungudi)",
+    "zone_no": "XIV",
+    "circle": "Perungudi",
+    "zone": "Zone XIV - Perungudi",
+    "lat": 12.97081,
+    "lng": 80.20374,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 170,
+    "ward_name": "Ward 170 (Adyar)",
+    "zone_no": "XIII",
+    "circle": "Adyar",
+    "zone": "Zone XIII - Adyar",
+    "lat": 13.01721,
+    "lng": 80.2089,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 171,
+    "ward_name": "Ward 171 (Adyar)",
+    "zone_no": "XIII",
+    "circle": "Adyar",
+    "zone": "Zone XIII - Adyar",
+    "lat": 13.01837,
+    "lng": 80.23253,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 172,
+    "ward_name": "Ward 172 (Adyar)",
+    "zone_no": "XIII",
+    "circle": "Adyar",
+    "zone": "Zone XIII - Adyar",
+    "lat": 13.01208,
+    "lng": 80.24433,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 173,
+    "ward_name": "Ward 173 (Adyar)",
+    "zone_no": "XIII",
+    "circle": "Adyar",
+    "zone": "Zone XIII - Adyar",
+    "lat": 13.01812,
+    "lng": 80.26441,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 174,
+    "ward_name": "Ward 174 (Adyar)",
+    "zone_no": "XIII",
+    "circle": "Adyar",
+    "zone": "Zone XIII - Adyar",
+    "lat": 12.99833,
+    "lng": 80.22685,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 175,
+    "ward_name": "Ward 175 (Adyar)",
+    "zone_no": "XIII",
+    "circle": "Adyar",
+    "zone": "Zone XIII - Adyar",
+    "lat": 13.00364,
+    "lng": 80.25266,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 176,
+    "ward_name": "Ward 176 (Adyar)",
+    "zone_no": "XIII",
+    "circle": "Adyar",
+    "zone": "Zone XIII - Adyar",
+    "lat": 13.00411,
+    "lng": 80.26555,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 177,
+    "ward_name": "Ward 177 (Adyar)",
+    "zone_no": "XIII",
+    "circle": "Adyar",
+    "zone": "Zone XIII - Adyar",
+    "lat": 12.98663,
+    "lng": 80.21105,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 178,
+    "ward_name": "Ward 178 (Adyar)",
+    "zone_no": "XIII",
+    "circle": "Adyar",
+    "zone": "Zone XIII - Adyar",
+    "lat": 12.97742,
+    "lng": 80.2171,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 179,
+    "ward_name": "Ward 179 (Adyar)",
+    "zone_no": "XIII",
+    "circle": "Adyar",
+    "zone": "Zone XIII - Adyar",
+    "lat": 12.97792,
+    "lng": 80.22608,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 180,
+    "ward_name": "Ward 180 (Adyar)",
+    "zone_no": "XIII",
+    "circle": "Adyar",
+    "zone": "Zone XIII - Adyar",
+    "lat": 12.98639,
+    "lng": 80.24591,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 181,
+    "ward_name": "Ward 181 (Adyar)",
+    "zone_no": "XIII",
+    "circle": "Adyar",
+    "zone": "Zone XIII - Adyar",
+    "lat": 12.99094,
+    "lng": 80.26349,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 182,
+    "ward_name": "Ward 182 (Adyar)",
+    "zone_no": "XIII",
+    "circle": "Adyar",
+    "zone": "Zone XIII - Adyar",
+    "lat": 12.98023,
+    "lng": 80.26063,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 183,
+    "ward_name": "Ward 183 (Perungudi)",
+    "zone_no": "XIV",
+    "circle": "Perungudi",
+    "zone": "Zone XIV - Perungudi",
+    "lat": 12.97292,
+    "lng": 80.25413,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 184,
+    "ward_name": "Ward 184 (Perungudi)",
+    "zone_no": "XIV",
+    "circle": "Perungudi",
+    "zone": "Zone XIV - Perungudi",
+    "lat": 12.97045,
+    "lng": 80.23836,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 185,
+    "ward_name": "Ward 185 (Perungudi)",
+    "zone_no": "XIV",
+    "circle": "Perungudi",
+    "zone": "Zone XIV - Perungudi",
+    "lat": 12.96191,
+    "lng": 80.2546,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 186,
+    "ward_name": "Ward 186 (Perungudi)",
+    "zone_no": "XIV",
+    "circle": "Perungudi",
+    "zone": "Zone XIV - Perungudi",
+    "lat": 12.95829,
+    "lng": 80.23897,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 187,
+    "ward_name": "Ward 187 (Perungudi)",
+    "zone_no": "XIV",
+    "circle": "Perungudi",
+    "zone": "Zone XIV - Perungudi",
+    "lat": 12.96239,
+    "lng": 80.19328,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 188,
+    "ward_name": "Ward 188 (Perungudi)",
+    "zone_no": "XIV",
+    "circle": "Perungudi",
+    "zone": "Zone XIV - Perungudi",
+    "lat": 12.95545,
+    "lng": 80.20467,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 189,
+    "ward_name": "Ward 189 (Perungudi)",
+    "zone_no": "XIV",
+    "circle": "Perungudi",
+    "zone": "Zone XIV - Perungudi",
+    "lat": 12.94484,
+    "lng": 80.22065,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 190,
+    "ward_name": "Ward 190 (Perungudi)",
+    "zone_no": "XIV",
+    "circle": "Perungudi",
+    "zone": "Zone XIV - Perungudi",
+    "lat": 12.92418,
+    "lng": 80.20938,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 191,
+    "ward_name": "Ward 191 (Perungudi)",
+    "zone_no": "XIV",
+    "circle": "Perungudi",
+    "zone": "Zone XIV - Perungudi",
+    "lat": 12.91718,
+    "lng": 80.20267,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 192,
+    "ward_name": "Ward 192 (Sholinganallur)",
+    "zone_no": "XV",
+    "circle": "Sholinganallur",
+    "zone": "Zone XV - Sholinganallur",
+    "lat": 12.94872,
+    "lng": 80.25483,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 193,
+    "ward_name": "Ward 193 (Sholinganallur)",
+    "zone_no": "XV",
+    "circle": "Sholinganallur",
+    "zone": "Zone XV - Sholinganallur",
+    "lat": 12.94645,
+    "lng": 80.24238,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 194,
+    "ward_name": "Ward 194 (Sholinganallur)",
+    "zone_no": "XV",
+    "circle": "Sholinganallur",
+    "zone": "Zone XV - Sholinganallur",
+    "lat": 12.93667,
+    "lng": 80.23786,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 195,
+    "ward_name": "Ward 195 (Sholinganallur)",
+    "zone_no": "XV",
+    "circle": "Sholinganallur",
+    "zone": "Zone XV - Sholinganallur",
+    "lat": 12.9263,
+    "lng": 80.2354,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 196,
+    "ward_name": "Ward 196 (Sholinganallur)",
+    "zone_no": "XV",
+    "circle": "Sholinganallur",
+    "zone": "Zone XV - Sholinganallur",
+    "lat": 12.92213,
+    "lng": 80.25062,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 197,
+    "ward_name": "Ward 197 (Sholinganallur)",
+    "zone_no": "XV",
+    "circle": "Sholinganallur",
+    "zone": "Zone XV - Sholinganallur",
+    "lat": 12.90498,
+    "lng": 80.22854,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 198,
+    "ward_name": "Ward 198 (Sholinganallur)",
+    "zone_no": "XV",
+    "circle": "Sholinganallur",
+    "zone": "Zone XV - Sholinganallur",
+    "lat": 12.88827,
+    "lng": 80.23591,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 199,
+    "ward_name": "Ward 199 (Sholinganallur)",
+    "zone_no": "XV",
+    "circle": "Sholinganallur",
+    "zone": "Zone XV - Sholinganallur",
+    "lat": 12.8687,
+    "lng": 80.24398,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  },
+  {
+    "ward_no": 200,
+    "ward_name": "Ward 200 (Sholinganallur)",
+    "zone_no": "XV",
+    "circle": "Sholinganallur",
+    "zone": "Zone XV - Sholinganallur",
+    "lat": 12.86647,
+    "lng": 80.22443,
+    "coordinate_source": "datameet/Municipal_Spatial_Data"
+  }
+]

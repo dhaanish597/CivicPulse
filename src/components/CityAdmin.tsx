@@ -294,7 +294,7 @@ export const CityAdmin: React.FC<CityAdminProps> = ({ complaints, snapshotVerifi
           // counted (demo map coverage) rather than implying a real
           // administrative total, without changing the underlying data model
           // (that decoupling is accepted/out of scope for this task).
-          subtitle="demo map coverage"
+          subtitle="GCC map presets (200 real wards)"
           icon="map"
           accentColor="#1F3A5F"
         />

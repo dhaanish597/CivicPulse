@@ -1,22 +1,122 @@
 [
-  { "ward": 1, "locality": "Kukatpally", "lat": 17.4849, "lng": 78.4138 },
-  { "ward": 2, "locality": "Miyapur", "lat": 17.4969, "lng": 78.3822 },
-  { "ward": 3, "locality": "Kondapur", "lat": 17.4615, "lng": 78.3639 },
-  { "ward": 4, "locality": "Madhapur / Hitec City", "lat": 17.4483, "lng": 78.3915 },
-  { "ward": 5, "locality": "Gachibowli", "lat": 17.4401, "lng": 78.3489 },
-  { "ward": 6, "locality": "Jubilee Hills", "lat": 17.4326, "lng": 78.4071 },
-  { "ward": 7, "locality": "Banjara Hills", "lat": 17.4156, "lng": 78.4347 },
-  { "ward": 8, "locality": "Ameerpet", "lat": 17.4374, "lng": 78.4482 },
-  { "ward": 9, "locality": "Begumpet", "lat": 17.4435, "lng": 78.4682 },
-  { "ward": 10, "locality": "Secunderabad", "lat": 17.4399, "lng": 78.4983 },
-  { "ward": 11, "locality": "Tarnaka", "lat": 17.4275, "lng": 78.5083 },
-  { "ward": 12, "locality": "Nallakunta", "lat": 17.402, "lng": 78.4912 },
-  { "ward": 13, "locality": "Kachiguda", "lat": 17.3833, "lng": 78.4975 },
-  { "ward": 14, "locality": "Malakpet", "lat": 17.3746, "lng": 78.5 },
-  { "ward": 15, "locality": "Charminar", "lat": 17.3616, "lng": 78.4747 },
-  { "ward": 16, "locality": "Mehdipatnam", "lat": 17.3948, "lng": 78.4389 },
-  { "ward": 17, "locality": "Attapur", "lat": 17.3654, "lng": 78.4276 },
-  { "ward": 18, "locality": "Dilsukhnagar", "lat": 17.3687, "lng": 78.5247 },
-  { "ward": 19, "locality": "Uppal", "lat": 17.4058, "lng": 78.559 },
-  { "ward": 20, "locality": "LB Nagar", "lat": 17.3457, "lng": 78.5518 }
+  {
+    "ward": 1,
+    "locality": "Thiruvottiyur",
+    "lat": 13.1566,
+    "lng": 80.3007
+  },
+  {
+    "ward": 2,
+    "locality": "Manali",
+    "lat": 13.1811,
+    "lng": 80.2694
+  },
+  {
+    "ward": 3,
+    "locality": "Madhavaram",
+    "lat": 13.1414,
+    "lng": 80.2325
+  },
+  {
+    "ward": 4,
+    "locality": "Tondiarpet",
+    "lat": 13.1275,
+    "lng": 80.2819
+  },
+  {
+    "ward": 5,
+    "locality": "Royapuram",
+    "lat": 13.1043,
+    "lng": 80.2936
+  },
+  {
+    "ward": 6,
+    "locality": "Perambur",
+    "lat": 13.1127,
+    "lng": 80.242
+  },
+  {
+    "ward": 7,
+    "locality": "Ambattur",
+    "lat": 13.1056,
+    "lng": 80.164
+  },
+  {
+    "ward": 8,
+    "locality": "Anna Nagar",
+    "lat": 13.0882,
+    "lng": 80.2073
+  },
+  {
+    "ward": 9,
+    "locality": "Kilpauk",
+    "lat": 13.0832,
+    "lng": 80.238
+  },
+  {
+    "ward": 10,
+    "locality": "Egmore",
+    "lat": 13.0728,
+    "lng": 80.2577
+  },
+  {
+    "ward": 11,
+    "locality": "T. Nagar",
+    "lat": 13.0386,
+    "lng": 80.2336
+  },
+  {
+    "ward": 12,
+    "locality": "Mylapore",
+    "lat": 13.0316,
+    "lng": 80.27
+  },
+  {
+    "ward": 13,
+    "locality": "Nungambakkam",
+    "lat": 13.0621,
+    "lng": 80.2405
+  },
+  {
+    "ward": 14,
+    "locality": "Kodambakkam",
+    "lat": 13.0492,
+    "lng": 80.2243
+  },
+  {
+    "ward": 15,
+    "locality": "Vadapalani",
+    "lat": 13.0526,
+    "lng": 80.2127
+  },
+  {
+    "ward": 16,
+    "locality": "Valasaravakkam",
+    "lat": 13.043,
+    "lng": 80.1752
+  },
+  {
+    "ward": 17,
+    "locality": "Alandur",
+    "lat": 13.0043,
+    "lng": 80.2015
+  },
+  {
+    "ward": 18,
+    "locality": "Adyar",
+    "lat": 13.0064,
+    "lng": 80.2578
+  },
+  {
+    "ward": 19,
+    "locality": "Velachery",
+    "lat": 12.9773,
+    "lng": 80.2209
+  },
+  {
+    "ward": 20,
+    "locality": "Sholinganallur",
+    "lat": 12.8981,
+    "lng": 80.2307
+  }
 ]
