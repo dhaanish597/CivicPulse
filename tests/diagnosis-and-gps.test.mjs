@@ -220,7 +220,7 @@ test('runClassification logs sanitized diagnostic info and keeps fallback honest
 
     assert.equal(result.fallback, true);
     assert.equal(result.category, 'Pothole / Road Damage');
-    assert.match(result.reasoning, /NVIDIA API unavailable; local fallback matched/i);
+    assert.match(result.reasoning, /NVIDIA API unavailable; local fallback defaulted to "Pothole \/ Road Damage"/i);
     assert.equal(result.error.includes(syntheticSecret), false, 'error must redact API key');
     assert.match(result.error, /410/);
 
@@ -229,6 +229,14 @@ test('runClassification logs sanitized diagnostic info and keeps fallback honest
     assert.match(warnings[0], /complaintId=CMP-TEST-410/);
     assert.equal(warnings[0].includes(syntheticSecret), false, 'log output must redact API key');
     assert.match(warnings[0], /\[redacted\]/);
+
+    // Verify fallback never picks random categories or other keywords even for
+    // garbage/drainage/empty notes.
+    for (const note of ['', 'overflowing garbage bin', 'blocked drainage sewer', 'xyz unknown note']) {
+      const r = await runClassification({ textNote: note, image: null }, 'CMP-TEST-FALLBACK');
+      assert.equal(r.fallback, true);
+      assert.equal(r.category, 'Pothole / Road Damage');
+    }
   } finally {
     process.env.NVIDIA_API_KEY = prevKey;
     globalThis.fetch = prevFetch;
